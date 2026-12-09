@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Phitsanulok Elite Grade 5 Bilingual Reading Exam — PISA × K-S-A × CER × Rasch</title>
+<style>
+  :root {
+    --navy: #1B365D;
+    --navy-dark: #112440;
+    --teal: #0F766E;
+    --teal-light: #CCFBF1;
+    --gold: #B45309;
+    --gold-bg: #FEF3C7;
+    --crimson: #991B1B;
+    --crimson-bg: #FEE2E2;
+    --green: #166534;
+    --green-bg: #DCFCE7;
+    --bg: #F4F6F9;
+    --card: #FFFFFF;
+    --border: #CBD5E1;
+    --text: #1E293B;
+    --muted: #475569;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: "Times New Roman", Times, Georgia, serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    font-size: 16px;
+  }
+  button, input, select {
+    font-family: "Times New Roman", Times, Georgia, serif;
+  }
+  .hidden { display: none !important; }
+
+  /* TOP BAR */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--navy); color: #FFF;
+    padding: 10px 18px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    box-shadow: 0 2px 10px rgba(17,36,64,0.22);
+  }
+  .brand-title { font-size: 1.15rem; font-weight: 700; letter-spacing: 0.2px; }
+  .brand-sub { font-size: 0.85rem; color: #CBD5E1; }
+  .hud-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .timer-pill {
+    background: #0F2342; border: 1.5px solid #60A5FA;
+    padding: 5px 14px; border-radius: 999px;
+    font-size: 1.05rem; font-weight: 700; letter-spacing: 0.5px;
+  }
+  .timer-pill.warn { background: #78350F; border-color: #FBBF24; color: #FEF3C7; }
+  .timer-pill.danger { background: #7F1D1D; border-color: #FCA5A5; color: #FEE2E2; animation: pulse 1s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.72; } }
+  .progress-pill {
+    background: rgba(255,255,255,0.14); padding: 5px 12px; border-radius: 999px; font-size: 0.92rem;
+  }
+  .btn {
+    cursor: pointer; border: none; border-radius: 6px;
+    padding: 8px 16px; font-size: 0.96rem; font-weight: 700;
+    transition: background 0.18s, transform 0.1s;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { background: var(--teal); color: #FFF; }
+  .btn-primary:hover { background: #0D5F59; }
+  .btn-navy { background: var(--navy); color: #FFF; }
+  .btn-navy:hover { background: var(--navy-dark); }
+  .btn-gold { background: var(--gold); color: #FFF; }
+  .btn-gold:hover { background: #92400E; }
+  .btn-outline { background: #FFF; color: var(--navy); border: 1.5px solid var(--navy); }
+  .btn-outline:hover { background: #EFF6FF; }
+  .btn-danger { background: var(--crimson); color: #FFF; }
+  .btn-danger:hover { background: #7F1D1D; }
+  .btn-sm { padding: 5px 11px; font-size: 0.86rem; }
+
+  /* CONTAINER */
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 20px 16px 40px; }
+
+  /* START SCREEN */
+  .hero-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 28px 30px; box-shadow: 0 4px 18px rgba(15,23,42,0.06);
+    max-width: 920px; margin: 14px auto;
+  }
+  .hero-badge {
+    display: inline-block; background: var(--teal-light); color: var(--teal);
+    font-weight: 700; font-size: 0.85rem; padding: 3px 10px; border-radius: 999px;
+    margin-bottom: 8px; border: 1px solid #99F6E4;
+  }
+  .hero-card h1 { margin: 4px 0 8px; color: var(--navy); font-size: 1.85rem; line-height: 1.25; }
+  .hero-card p.lead { margin: 0 0 18px; color: var(--muted); font-size: 1.05rem; }
+  .spec-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px; margin: 18px 0 22px;
+  }
+  .spec-tile {
+    background: #F8FAFC; border: 1px solid var(--border); border-left: 4px solid var(--navy);
+    border-radius: 6px; padding: 11px 14px;
+  }
+  .spec-tile strong { display: block; color: var(--navy); font-size: 0.92rem; }
+  .spec-tile span { font-size: 0.9rem; color: var(--muted); }
+  .form-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px; margin: 18px 0 22px; background: #F8FAFC;
+    padding: 16px; border-radius: 8px; border: 1px solid var(--border);
+  }
+  .form-group label { display: block; font-weight: 700; font-size: 0.92rem; color: var(--navy); margin-bottom: 4px; }
+  .form-group input {
+    width: 100%; padding: 8px 10px; border: 1.5px solid var(--border);
+    border-radius: 6px; font-size: 0.98rem; background: #FFF;
+  }
+  .form-group input:focus { outline: none; border-color: var(--teal); }
+  .rules-box {
+    background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 8px;
+    padding: 12px 16px; margin-bottom: 20px; font-size: 0.94rem;
+  }
+  .rules-box ul { margin: 6px 0 0 18px; padding: 0; }
+
+  /* UNIT TABS */
+  .unit-tabs {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px;
+    background: #FFF; padding: 8px; border-radius: 8px; border: 1px solid var(--border);
+  }
+  .unit-tab {
+    flex: 1 1 140px; text-align: left; background: #F8FAFC; border: 1.5px solid var(--border);
+    border-radius: 6px; padding: 7px 10px; cursor: pointer; color: var(--text);
+    transition: all 0.15s;
+  }
+  .unit-tab:hover { border-color: var(--navy); }
+  .unit-tab.active { background: var(--navy); color: #FFF; border-color: var(--navy); }
+  .unit-tab .ut-top { display: flex; justify-content: space-between; font-weight: 700; font-size: 0.9rem; }
+  .unit-tab .ut-sub { font-size: 0.78rem; opacity: 0.85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* SPLIT WORKSPACE */
+  .exam-split {
+    display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: 16px; align-items: start;
+  }
+  @media (max-width: 960px) {
+    .exam-split { grid-template-columns: 1fr; }
+  }
+  .panel {
+    background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+    padding: 18px 20px; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+  }
+  .stimulus-panel { position: sticky; top: 68px; max-height: calc(100vh - 88px); overflow-y: auto; }
+  @media (max-width: 960px) { .stimulus-panel { position: static; max-height: none; } }
+
+  .unit-hdr { border-bottom: 2px solid var(--navy); padding-bottom: 8px; margin-bottom: 12px; }
+  .unit-hdr h2 { margin: 0; color: var(--navy); font-size: 1.3rem; }
+  .unit-meta { font-size: 0.86rem; color: var(--teal); font-weight: 700; margin-top: 2px; }
+  .stim-intro {
+    font-style: italic; color: var(--muted); background: #F8FAFC;
+    border-left: 3px solid var(--teal); padding: 7px 10px; margin-bottom: 12px; font-size: 0.92rem;
+  }
+
+  /* STIMULUS COMPONENTS */
+  .notice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+  .notice-card {
+    border: 1.5px solid #94A3B8; border-radius: 6px; padding: 10px 12px; background: #FFFEFA;
+    font-size: 0.92rem;
+  }
+  .notice-card h4 { margin: 4px 0 6px; color: var(--navy); font-size: 0.96rem; }
+  .notice-card p { margin: 0; }
+  .notice-badge {
+    display: inline-block; background: var(--navy); color: #FFF;
+    font-size: 0.76rem; font-weight: 700; padding: 2px 7px; border-radius: 4px; margin-bottom: 4px;
+  }
+  .table-card { border: 1px solid var(--border); border-radius: 6px; padding: 12px; background: #FFF; overflow-x: auto; }
+  .table-card h4 { margin: 0 0 8px; color: var(--navy); font-size: 0.98rem; }
+  table.data-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  table.data-table th, table.data-table td { border: 1px solid #CBD5E1; padding: 6px 8px; text-align: left; }
+  table.data-table th { background: var(--navy); color: #FFF; font-weight: 700; }
+  table.data-table tr:nth-child(even) td { background: #F8FAFC; }
+  .footnote-box {
+    margin-top: 10px; background: #F8FAFC; border: 1px solid #CBD5E1;
+    padding: 9px 12px; border-radius: 5px; font-size: 0.88rem;
+  }
+  .footnote-box ul { margin: 4px 0 0 18px; padding: 0; }
+  .footnote-box li { margin-bottom: 4px; }
+  .passage-box h3 { margin: 0 0 10px; color: var(--navy); font-size: 1.2rem; }
+  .passage-box p { margin: 0 0 10px; text-align: justify; font-size: 0.98rem; }
+  .pnum { font-weight: 700; color: var(--teal); margin-right: 4px; }
+  .gloss { font-size: 0.85rem !important; color: var(--muted); border-top: 1px dashed var(--border); padding-top: 6px; }
+  .dual-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .source-box { border: 1.5px solid var(--border); border-radius: 6px; padding: 12px; background: #FFF; font-size: 0.93rem; }
+  .source-header { font-weight: 700; font-size: 0.84rem; padding: 4px 9px; border-radius: 4px; margin-bottom: 8px; display: inline-block; }
+  .viral-box { background: #FFF7F7; border-color: #FCA5A5; }
+  .viral-hdr { background: var(--crimson); color: #FFF; }
+  .guide-box { background: #F0FDFA; border-color: #5EEAD4; }
+  .guide-hdr { background: var(--teal); color: #FFF; }
+  .news-box { background: #EFF6FF; border-color: #93C5FD; margin-bottom: 10px; }
+  .news-hdr { background: var(--navy); color: #FFF; }
+  .meta-line { font-size: 0.82rem; color: var(--muted); margin: 0 0 6px; }
+  .tiny-note { font-size: 0.8rem; color: var(--muted); font-style: italic; margin: 6px 0 0; }
+  .forum-stack { display: flex; flex-direction: column; gap: 9px; }
+  .forum-post { border: 1px solid #CBD5E1; border-left: 4px solid var(--teal); border-radius: 6px; padding: 10px 12px; background: #FFF; font-size: 0.93rem; }
+  .forum-meta { font-size: 0.84rem; color: var(--navy); margin-bottom: 4px; }
+  .forum-post p { margin: 0; }
+  code { background: #E2E8F0; padding: 1px 4px; border-radius: 3px; font-family: "Courier New", monospace; font-size: 0.85rem; }
+
+  /* QUESTIONS */
+  .q-card {
+    border: 1.5px solid var(--border); border-radius: 8px; padding: 14px 16px;
+    margin-bottom: 14px; background: #FFF;
+  }
+  .q-card.answered { border-color: #93C5FD; }
+  .q-card.flagged { border-color: #F59E0B; background: #FFFDF5; }
+  .q-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 8px; }
+  .q-num { font-weight: 700; color: var(--navy); font-size: 1rem; }
+  .flag-btn {
+    background: transparent; border: 1px solid #CBD5E1; border-radius: 4px;
+    padding: 2px 8px; font-size: 0.8rem; cursor: pointer; color: var(--muted);
+  }
+  .flag-btn.active { background: var(--gold-bg); border-color: var(--gold); color: var(--gold); font-weight: 700; }
+  .q-stem { margin: 0 0 10px; font-size: 1rem; font-weight: 700; color: #0F172A; }
+  .opt-list { display: flex; flex-direction: column; gap: 7px; }
+  .opt-btn {
+    display: flex; align-items: flex-start; gap: 9px; width: 100%; text-align: left;
+    background: #F8FAFC; border: 1.5px solid #CBD5E1; border-radius: 6px;
+    padding: 9px 11px; cursor: pointer; font-size: 0.95rem; color: var(--text);
+    transition: all 0.14s;
+  }
+  .opt-btn:hover { border-color: var(--navy); background: #EFF6FF; }
+  .opt-btn.selected { background: var(--navy); color: #FFF; border-color: var(--navy); }
+  .opt-letter {
+    flex: 0 0 24px; height: 24px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: #E2E8F0; color: var(--navy); font-weight: 700; font-size: 0.86rem;
+  }
+  .opt-btn.selected .opt-letter { background: #FFF; color: var(--navy); }
+
+  /* NAVIGATOR */
+  .nav-card {
+    margin-top: 16px; background: #FFF; border: 1px solid var(--border);
+    border-radius: 8px; padding: 14px 16px;
+  }
+  .nav-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(36px, 1fr)); gap: 5px; margin-top: 8px; }
+  .nav-cell {
+    height: 32px; border: 1px solid #CBD5E1; border-radius: 5px;
+    background: #F8FAFC; color: var(--text); font-weight: 700; font-size: 0.85rem;
+    cursor: pointer;
+  }
+  .nav-cell.answered { background: var(--navy); color: #FFF; border-color: var(--navy); }
+  .nav-cell.flagged { background: var(--gold-bg); color: var(--gold); border-color: var(--gold); }
+  .nav-cell.answered.flagged { background: var(--gold); color: #FFF; border-color: var(--gold); }
+  .unit-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; gap: 10px; flex-wrap: wrap; }
+
+  /* RESULTS DASHBOARD */
+  .res-banner {
+    background: linear-gradient(135deg, var(--navy), #0F4C5C); color: #FFF;
+    border-radius: 10px; padding: 22px 26px; margin-bottom: 18px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
+  }
+  .qual-pill {
+    display: inline-block; padding: 5px 14px; border-radius: 999px;
+    font-weight: 700; font-size: 0.95rem; margin-top: 6px;
+  }
+  .qual-pass { background: var(--green-bg); color: var(--green); }
+  .qual-fail { background: var(--gold-bg); color: var(--gold); }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .kpi-card {
+    background: #FFF; border: 1px solid var(--border); border-top: 4px solid var(--navy);
+    border-radius: 8px; padding: 14px;
+  }
+  .kpi-label { font-size: 0.84rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+  .kpi-val { font-size: 1.65rem; font-weight: 700; color: var(--navy); margin: 4px 0 2px; }
+  .kpi-sub { font-size: 0.84rem; color: var(--muted); }
+  .dash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; margin-bottom: 18px; }
+  .bar-row { margin-bottom: 10px; }
+  .bar-meta { display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 700; margin-bottom: 3px; }
+  .bar-track { height: 11px; background: #E2E8F0; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--teal); border-radius: 999px; }
+  .bar-fill.navy { background: var(--navy); }
+  .bar-fill.gold { background: var(--gold); }
+  .svg-wrap { width: 100%; overflow-x: auto; }
+  .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .review-item {
+    border: 1px solid var(--border); border-left: 5px solid var(--green);
+    border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; background: #FFF;
+  }
+  .review-item.wrong { border-left-color: var(--crimson); background: #FFFBFB; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 5px; margin: 5px 0 7px; }
+  .tag {
+    font-size: 0.76rem; font-weight: 700; padding: 2px 7px; border-radius: 4px;
+    background: #EFF6FF; color: var(--navy); border: 1px solid #BFDBFE;
+  }
+  .tag.t-ksa { background: #F0FDFA; color: var(--teal); border-color: #99F6E4; }
+  .tag.t-cer { background: #FEF3C7; color: var(--gold); border-color: #FDE68A; }
+  .tag.t-rasch { background: #F1F5F9; color: #334155; border-color: #CBD5E1; }
+
+  /* MODAL */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15,23,42,0.58);
+    display: flex; align-items: center; justify-content: center; z-index: 100; padding: 16px;
+  }
+  .modal-box {
+    background: #FFF; border-radius: 10px; max-width: 480px; width: 100%;
+    padding: 22px 24px; box-shadow: 0 12px 32px rgba(0,0,0,0.25);
+  }
+  .modal-box h3 { margin: 0 0 8px; color: var(--navy); }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div>
+    <div class="brand-title">Phitsanulok Provincial Elite Grade 5 Bilingual Reading Examination</div>
+    <div class="brand-sub">4-Framework Integrated Assessment: PISA Reading × K-S-A × CER × Dichotomous Rasch Model</div>
+  </div>
+  <div class="hud-group hidden" id="examHud">
+    <div class="progress-pill" id="progressPill">Answered: 0 / 40</div>
+    <div class="timer-pill" id="timerPill">60:00</div>
+    <button type="button" class="btn btn-gold btn-sm" id="btnOpenSubmit">Submit Exam</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- START SCREEN -->
+  <section id="startView" class="hero-card">
+    <div class="hero-badge">Top 25 / 5,000 Selection Benchmark · 99.5th Percentile (≥ 85% Qualifying Floor)</div>
+    <h1>Grade 5 Bilingual PISA Reading Literacy Exam</h1>
+    <p class="lead">A 60-minute, 40-item multiple-choice examination blending OECD PISA Reading Literacy, Thailand's K-S-A Competency Framework, Claim–Evidence–Reasoning (CER), and Dichotomous Rasch Psychometrics.</p>
+
+    <div class="spec-grid">
+      <div class="spec-tile"><strong>Format &amp; Duration</strong><span>40 MCQs (40 Marks) · 60 Minutes across 6 Authentic Units</span></div>
+      <div class="spec-tile"><strong>PISA Reading Axis</strong><span>Locate (8) · Understand (18) · Evaluate &amp; Reflect (14)</span></div>
+      <div class="spec-tile"><strong>K-S-A &amp; CER Axes</strong><span>K (12) · S (20) · A (8) | 20 Self-Contained CER Items</span></div>
+      <div class="spec-tile"><strong>Rasch Calibration</strong><span>Logits −1.5 to +2.4 · Cutoff θ ≥ +2.20 (34/40 = 85%)</span></div>
+    </div>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="inName">Student Full Name</label>
+        <input id="inName" type="text" value="Pudtan" placeholder="Enter student name" />
+      </div>
+      <div class="form-group">
+        <label for="inId">Candidate ID</label>
+        <input id="inId" type="text" value="PLK-G5-0025" placeholder="e.g., PLK-G5-0025" />
+      </div>
+      <div class="form-group">
+        <label for="inSchool">School / Program</label>
+        <input id="inSchool" type="text" value="Phitsanulok Grade 5 Bilingual Program" placeholder="Enter school name" />
+      </div>
+    </div>
+
+    <div class="rules-box">
+      <strong>Candidate Instructions:</strong>
+      <ul>
+        <li>You have <strong>60 minutes</strong> to answer all <strong>40 questions</strong> (1 mark each; no negative marking).</li>
+        <li>Base every answer strictly on evidence in the provided texts, tables, and posts—do not rely on outside assumptions.</li>
+        <li>Use the <strong>Flag</strong> button to mark challenging items for review. Progress saves automatically in your browser.</li>
+        <li>Upon submission, your live <strong>Rasch Ability (θ̂)</strong>, <strong>Person-Fit (Infit/Outfit MNSQ)</strong>, <strong>Wright Map</strong>, and downloadable <strong>Times New Roman Word Grading Report</strong> will be generated immediately.</li>
+      </ul>
+    </div>
+
+    <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+      <button type="button" class="btn btn-primary" id="btnStartExam">Begin 60-Minute Examination</button>
+      <button type="button" class="btn btn-outline hidden" id="btnResumeExam">Resume Saved Attempt</button>
+    </div>
+  </section>
+
+  <!-- EXAM VIEW -->
+  <section id="examView" class="hidden">
+    <div class="unit-tabs" id="unitTabs"></div>
+    <div class="exam-split">
+      <article class="panel stimulus-panel" id="stimulusPanel"></article>
+      <div class="panel">
+        <div id="questionContainer"></div>
+        <div class="unit-footer">
+          <button type="button" class="btn btn-outline btn-sm" id="btnPrevUnit">← Previous Unit</button>
+          <span id="unitCounter" style="font-weight:700; color:var(--navy);"></span>
+          <button type="button" class="btn btn-navy btn-sm" id="btnNextUnit">Next Unit →</button>
+        </div>
+        <div class="nav-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+            <strong style="color:var(--navy); font-size:0.92rem;">Question Navigator (1–40)</strong>
+            <span style="font-size:0.8rem; color:var(--muted);">Navy = Answered · Gold = Flagged · Gray = Unanswered</span>
+          </div>
+          <div class="nav-grid" id="navGrid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS VIEW -->
+  <section id="resultsView" class="hidden">
+    <div class="res-banner">
+      <div>
+        <div style="font-size:0.86rem; opacity:0.88;" id="resCandMeta"></div>
+        <h2 style="margin:3px 0 0; font-size:1.65rem;" id="resHeadline">Examination Diagnostic Report</h2>
+        <div id="resQualBadge" class="qual-pill qual-pass"></div>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-gold" id="btnDownloadWord">Download Word Grading Report (.doc)</button>
+        <button type="button" class="btn btn-outline" id="btnRetake">New Attempt</button>
+      </div>
+    </div>
+
+    <div class="kpi-grid" id="kpiGrid"></div>
+
+    <div class="dash-grid">
+      <div class="panel">
+        <h3 style="margin:0 0 10px; color:var(--navy);">Interactive Rasch Wright Map (Logits −1.6 to +3.2)</h3>
+        <p style="margin:0 0 10px; font-size:0.86rem; color:var(--muted);">Green circles = Correct items; Red circles = Missed items. Compare your θ̂ ability line against the Top-25 Cutoff (+2.20 logits).</p>
+        <div class="svg-wrap" id="wrightMapWrap"></div>
+      </div>
+      <div class="panel">
+        <h3 style="margin:0 0 10px; color:var(--navy);">4-Framework Diagnostic Mastery</h3>
+        <div id="frameworkBars"></div>
+      </div>
+    </div>
+
+    <div class="dash-grid">
+      <div class="panel">
+        <h3 style="margin:0 0 10px; color:var(--navy);">Provincial Top-25 Tie-Breaker &amp; Person-Fit Audit</h3>
+        <div id="tieBreakerBox"></div>
+      </div>
+      <div class="panel">
+        <h3 style="margin:0 0 10px; color:var(--navy);">Targeted Coaching Recommendations</h3>
+        <div id="recBox"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+        <h3 style="margin:0; color:var(--navy);">Complete 40-Item Evidence &amp; Framework Review</h3>
+        <div class="filter-bar" id="reviewFilters">
+          <button type="button" class="btn btn-navy btn-sm" data-filter="all">All (40)</button>
+          <button type="button" class="btn btn-outline btn-sm" data-filter="wrong">Incorrect Only</button>
+          <button type="button" class="btn btn-outline btn-sm" data-filter="tier3">Tier 3 Elite (8)</button>
+          <button type="button" class="btn btn-outline btn-sm" data-filter="cer">CER Items (20)</button>
+          <button type="button" class="btn btn-outline btn-sm" data-filter="flagged">Flagged</button>
+        </div>
+      </div>
+      <div id="reviewList"></div>
+    </div>
+  </section>
+</main>
+
+<!-- CONFIRMATION MODAL -->
+<div class="modal-backdrop hidden" id="modalBackdrop">
+  <div class="modal-box">
+    <h3 id="modalTitle">Confirm Submission</h3>
+    <p id="modalBody" style="margin:0; color:var(--muted);"></p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-outline btn-sm" id="btnModalCancel">Cancel</button>
+      <button type="button" class="btn btn-primary btn-sm" id="btnModalConfirm">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const UNITS = [{"id": 1, "code": "Unit 1", "title": "School & Community Advisories", "subtitle": "Multi-Constraint Notices, Emails & Signs (Cambridge B1 Preliminary Part 1 Model)", "format": "Non-continuous · Public & Educational", "recommendedMin": 7, "stimulusHtml": "\n        <div class=\"stim-intro\">Read the six short notices, messages, and signs below carefully. Pay close attention to dates, exceptions, and eligibility rules.</div>\n        <div class=\"notice-grid\">\n          <div class=\"notice-card\">\n            <div class=\"notice-badge\">Notice A — Library Noticeboard</div>\n            <h4>PHITSANULOK YOUTH SCIENCE FAIR — REGISTRATION UPDATE</h4>\n            <p>Students submitting robotics projects must upload their safety checklist by <strong>Thursday, 14 January at 16:00</strong>. Poster-only teams may submit until <strong>Saturday, 16 January at 12:00</strong>. Late entries will still be displayed in the exhibition hall, but will <em>not</em> be scored by the judging panel.</p>\n          </div>\n          <div class=\"notice-card\">\n            <div class=\"notice-badge\">Notice B — Text Message from Coach Ploy</div>\n            <p><strong>Coach Ploy (17:40):</strong> Hi swimmers! Tomorrow's 07:00 morning lap session is moved to the <em>indoor pool</em> because the outdoor deck is being repainted. Bring your kickboard as usual. The afternoon fitness class at 16:30 is cancelled, NOT moved—we'll make it up on Sunday instead.</p>\n          </div>\n          <div class=\"notice-card\">\n            <div class=\"notice-badge\">Notice C — School Canteen Sign</div>\n            <h4>BRING-YOUR-OWN-CUP DISCOUNT</h4>\n            <p>Save 5 baht on any smoothie or iced herbal tea when you bring a clean reusable cup with a lid. <strong>Note:</strong> Discount applies Monday–Thursday only. On Fridays, cups are still welcome, and 5 baht per drink is donated to the Nan River Clean-Up Fund instead of being taken off your bill.</p>\n          </div>\n          <div class=\"notice-card\">\n            <div class=\"notice-badge\">Notice D — Email from Teacher Somchai</div>\n            <p><strong>Subject:</strong> Grade 5 Reading Club — Book Swap<br/>\n            Dear Parents &amp; Students, please bring <em>two</em> gently used English storybooks by Wednesday. Graphic novels and non-fiction books are welcome, provided they have no torn pages. Textbooks and workbooks cannot be accepted. Students who forget to bring books may still browse, but cannot take a book home until they donate one.</p>\n          </div>\n          <div class=\"notice-card\">\n            <div class=\"notice-badge\">Notice E — Museum Entrance Plaque</div>\n            <h4>FOLKLORE MUSEUM — GALLERY RULES</h4>\n            <p>Photography without flash is permitted in Halls 1 and 2. In Hall 3 (Ancient Textiles), <strong>no cameras or phones</strong> may be used, even with flash turned off. Guided audio headsets are free for students under 12 when showing a school ID card; otherwise, rental is 40 baht.</p>\n          </div>\n          <div class=\"notice-card\">\n            <div class=\"notice-badge\">Notice F — Bus Service Alert</div>\n            <h4>ROUTE 4 ELECTRIC SHUTTLE</h4>\n            <p>Due to bridge repairs on Naresuan Road, Route 4 buses will skip the <em>Clock Tower</em> and <em>Night Bazaar</em> stops from 09:00 to 15:00 today. Morning commuter trips before 09:00 and evening trips after 15:00 will follow the normal route. Passengers needing the Night Bazaar during midday should transfer free to Route 7 at Central Station.</p>\n          </div>\n        </div>\n        "}, {"id": 2, "code": "Unit 2", "title": "Phitsanulok–Bangkok Eco-Rail Schedule & Park Rules", "subtitle": "Non-Continuous Timetable, Fare Rules & Visitor Policy (British Council A2–B1 Model)", "format": "Non-continuous · Public", "recommendedMin": 9, "stimulusHtml": "\n        <div class=\"stim-intro\">Study the Northern Eco-Rail Express timetable and the official passenger notes below before answering Questions 7–12.</div>\n        <div class=\"table-card\">\n          <h4>TABLE 1: NORTHERN ECO-RAIL EXPRESS — PHITSANULOK (PLK) TO BANGKOK (BKK)</h4>\n          <table class=\"data-table\">\n            <thead>\n              <tr>\n                <th>Train No.</th>\n                <th>Service Type</th>\n                <th>Departs PLK</th>\n                <th>Arrives BKK</th>\n                <th>Stops</th>\n                <th>Adult / Student Fare (THB)</th>\n                <th>Days Operated</th>\n              </tr>\n            </thead>\n            <tbody>\n              <tr><td><strong>ER-101</strong></td><td>Rapid Eco</td><td>06:15</td><td>10:45</td><td>6</td><td>380 / 260</td><td>Daily</td></tr>\n              <tr><td><strong>ER-105*</strong></td><td>Super Express</td><td>08:30</td><td>12:00</td><td>2</td><td>520 / 390</td><td>Mon–Fri only</td></tr>\n              <tr><td><strong>ER-109</strong></td><td>Scenic Local</td><td>10:20</td><td>16:05</td><td>11</td><td>240 / 160</td><td>Daily</td></tr>\n              <tr><td><strong>ER-113†</strong></td><td>Super Express</td><td>13:45</td><td>17:15</td><td>2</td><td>520 / 390</td><td>Sat–Sun &amp; Holidays</td></tr>\n              <tr><td><strong>ER-117</strong></td><td>Evening Eco</td><td>17:10</td><td>21:40</td><td>5</td><td>380 / 260</td><td>Daily</td></tr>\n            </tbody>\n          </table>\n          <div class=\"footnote-box\">\n            <p><strong>Passenger Footnotes &amp; Policy Rules:</strong></p>\n            <ul>\n              <li><strong>*ER-105 &amp; †ER-113 (Super Express):</strong> Reservation required at least 2 hours before departure. Folding bicycles are <em>not</em> permitted on Super Express trains, even inside carrying bags.</li>\n              <li><strong>Student Fare Eligibility:</strong> Applies to students aged 6–15 with a valid school ID. Children under 6 travel free if sharing a seat.</li>\n              <li><strong>Group Eco-Discount:</strong> Groups of 4 or more passengers travelling together on <em>Rapid Eco</em> or <em>Evening Eco</em> receive <strong>15% off</strong> the total ticket cost. This discount does <em>not</em> combine with Student Fares and does <em>not</em> apply to Scenic Local or Super Express trains.</li>\n              <li><strong>Baggage &amp; Pets:</strong> Each passenger may bring up to 20 kg of luggage free. Folding bicycles (max 12 kg, packed in a bag) are free on Rapid Eco, Scenic Local, and Evening Eco. Small pets in sealed carriers are allowed on Scenic Local only.</li>\n            </ul>\n          </div>\n        </div>\n        "}, {"id": 3, "code": "Unit 3", "title": "The Brass Compass of Wat Yai Market", "subtitle": "Literary Narrative with Perspective Shift (PIRLS High-Benchmark Model)", "format": "Continuous Narrative · Personal", "recommendedMin": 10, "stimulusHtml": "\n        <div class=\"stim-intro\">Read the following story carefully. Paragraph numbers [1]–[6] are provided to help you locate textual evidence.</div>\n        <div class=\"passage-box\">\n          <h3>The Brass Compass of Wat Yai Market</h3>\n          <p><span class=\"pnum\">[1]</span> Every Saturday before dawn, eleven-year-old Khao helped his grandmother arrange wicker baskets of dried tamarind along the riverside stalls near Wat Yai. Khao hated waking up at five o'clock. While his classmates were still asleep or playing tablet games, his fingers smelled of sticky tamarind paste and river mist.</p>\n          <p><span class=\"pnum\">[2]</span> One morning, an elderly clockmaker from the neighboring stall placed a tarnished brass compass on Khao's wooden crate. \"Your grandfather traded two sacks of rice for this forty years ago,\" Uncle Boon said quietly. \"He told me to keep it safe until someone in your family needed direction.\" Khao turned the heavy disc over. The glass was scratched, and the needle trembled uncertainly before pointing north.</p>\n          <p><span class=\"pnum\">[3]</span> At first, Khao assumed the compass was a useless antique. In an era of smartphone maps that spoke turn-by-turn directions, who needed a shivering metal needle? He slipped it into his apron pocket and forgot about it until noon, when sudden monsoon clouds swallowed the sun. Rain hammered the zinc roofs, and the market's overhead lights flickered and died.</p>\n          <p><span class=\"pnum\">[4]</span> Panic rippled through the narrow alleys as stallholders scrambled to cover their goods. In the dim gray downpour, a young tourist couple carrying a toddler stood frozen near the flooded footpath, holding a dead phone with a black screen. They asked three hurrying vendors for the way back to the main bridge, but everyone was too busy tying down tarps to stop.</p>\n          <p><span class=\"pnum\">[5]</span> Khao pulled the brass compass from his pocket. The needle steadied—not pointing to a street name, of course, but anchoring north toward the river bend. Knowing the main bridge lay two hundred meters north of the temple wall, Khao grabbed two spare plastic raincoats from his grandmother's crate and beckoned the family to follow him along the higher, dry inner lane.</p>\n          <p><span class=\"pnum\">[6]</span> When they reached the brightly lit bridge shelter, the father tried to press a crisp banknote into Khao's palm. Khao shook his head, feeling an unfamiliar warmth beneath his soaked shirt. On the walk back through the thinning rain, the market no longer looked like a chore that stole his Saturday mornings. Holding the compass tightly, he realized that tools—and people—only seem outdated until the power goes out.</p>\n        </div>\n        "}, {"id": 4, "code": "Unit 4", "title": "How River Wetlands Shield Phitsanulok from Floods", "subtitle": "Science Expository Article + Dual-Variable Data Table (ReadWorks / PIRLS Informational Model)", "format": "Mixed (Expository Text + Data Table) · Educational", "recommendedMin": 11, "stimulusHtml": "\n        <div class=\"stim-intro\">Read the science report and examine Table 2 carefully. Note how the text claims compare with the measured figures in the table.</div>\n        <div class=\"passage-box\">\n          <h3>Natural Sponges: How River Wetlands Shield the Nan Basin</h3>\n          <p><span class=\"pnum\">[1]</span> Every monsoon season, heavy rainfall rushes down from northern mountains into the Nan River basin. For decades, engineers relied primarily on concrete floodwalls to hold water inside the main river channel. While concrete walls protect the specific neighborhoods behind them, they also speed up water flow, pushing higher flood peaks downstream toward towns with lower banks.</p>\n          <p><span class=\"pnum\">[2]</span> Hydrologists<sup>1</sup> now advocate combining floodwalls with <em>restored seasonal wetlands</em>—shallow marshlands planted with native reeds and flood-tolerant trees. Wetlands act like giant natural sponges: when river levels rise, excess water spreads slowly across the marsh, soaking into porous soil and recharging underground aquifers<sup>2</sup> for the dry season.</p>\n          <p><span class=\"pnum\">[3]</span> A five-year monitoring study across four zones of the Lower Nan Basin compared wetland restoration with concrete barriers. Researchers concluded that <strong>larger wetland area generally reduces downstream peak flood depth more effectively</strong>, while also lowering annual maintenance expenses. However, they cautioned that wetlands alone cannot stop extreme once-in-a-century storms if upstream drainage canals remain blocked with plastic waste.</p>\n          <p class=\"gloss\"><sup>1</sup><em>Hydrologists</em> (นักอุทกวิทยา): scientists who study water movement. &nbsp;|&nbsp; <sup>2</sup><em>Aquifers</em> (ชั้นหินอุ้มน้ำ): underground layers that store freshwater.</p>\n        </div>\n        <div class=\"table-card\" style=\"margin-top:12px;\">\n          <h4>TABLE 2: FIVE-YEAR FLOOD-CONTROL PERFORMANCE BY ZONE (LOWER NAN BASIN STUDY)</h4>\n          <table class=\"data-table\">\n            <thead>\n              <tr>\n                <th>Study Zone</th>\n                <th>Primary Defense</th>\n                <th>Wetland Area (hectares)</th>\n                <th>Peak Flood Depth Reduction (cm)</th>\n                <th>Dry-Season Groundwater Gain (%)</th>\n                <th>Annual Maintenance Cost (Million THB)</th>\n              </tr>\n            </thead>\n            <tbody>\n              <tr><td><strong>Zone A</strong></td><td>Concrete Wall Only</td><td>0</td><td>18 cm*</td><td>+0%</td><td>14.5</td></tr>\n              <tr><td><strong>Zone B</strong></td><td>Small Restored Wetland</td><td>45</td><td>26 cm</td><td>+12%</td><td>4.2</td></tr>\n              <tr><td><strong>Zone C</strong></td><td>Large Restored Wetland</td><td>110</td><td>44 cm</td><td>+28%</td><td>5.8</td></tr>\n              <tr><td><strong>Zone D</strong></td><td>Large Wetland (Clogged Canals)</td><td>125</td><td>29 cm</td><td>+19%</td><td>6.1</td></tr>\n            </tbody>\n          </table>\n          <div class=\"footnote-box\">\n            <p><em>*Note:</em> Zone A's 18 cm reduction was measured <strong>inside</strong> Zone A only; monitoring stations 5 km downstream of Zone A recorded a <strong>+11 cm increase</strong> in peak flood depth.</p>\n          </div>\n        </div>\n        "}, {"id": 5, "code": "Unit 5", "title": "Viral Infographic vs. Smart Fact-Checking Guide", "subtitle": "Digital Information Literacy & Source Credibility (British Council B1 Safe & Smart Searcher Model)", "format": "Mixed (Social Media Post + Search Guide) · Personal & Educational", "recommendedMin": 11, "stimulusHtml": "\n        <div class=\"stim-intro\">Compare Source 1 (a viral social-media post shared in a Grade 5 parent group) with Source 2 (an official Digital Literacy Fact-Check Guide).</div>\n        <div class=\"dual-grid\">\n          <div class=\"source-box viral-box\">\n            <div class=\"source-header viral-hdr\">SOURCE 1: VIRAL SOCIAL-MEDIA INFOGRAPHIC</div>\n            <p class=\"meta-line\"><strong>Posted by:</strong> @SuperBrainKids_Shop &nbsp;|&nbsp; <strong>Shared:</strong> 48,200 times &nbsp;|&nbsp; <strong>Date:</strong> Unknown</p>\n            <h4>SHOCKING! DRINKING ICE WATER DESTROYS 60% OF MEMORY POWER!</h4>\n            <ul>\n              <li>\"Scientists proved that cold drinks freeze brain nerves during exams!\"</li>\n              <li>\"A survey of 12 people showed everyone who switched to our <strong>Warm Herbal Brain-Boost Tea (390 THB/box)</strong> felt smarter within 3 days!\"</li>\n              <li>\"Doctors don't want you to know this simple secret—SHARE NOW before this post is deleted!\"</li>\n            </ul>\n            <p class=\"tiny-note\">Link in bio: Buy 2 boxes today for 10% off. No references listed.</p>\n          </div>\n          <div class=\"source-box guide-box\">\n            <div class=\"source-header guide-hdr\">SOURCE 2: SAFE &amp; SMART SEARCHER GUIDE (SCHOOL LIBRARY)</div>\n            <p class=\"meta-line\"><strong>Published by:</strong> Phitsanulok School Media Literacy Network (Updated 2026)</p>\n            <ol>\n              <li><strong>Check the Motive (Who benefits?):</strong> Posts selling a product or demanding urgent shares often exaggerate fear to drive clicks or sales.</li>\n              <li><strong>Inspect the Evidence:</strong> A reliable scientific claim names the journal or university, tests a large sample, and measures results objectively—not just \"feeling smarter.\"</li>\n              <li><strong>Use Smart Search Operators:</strong>\n                <ul>\n                  <li>Use <strong>multiple specific keywords</strong> (e.g., <code>cold water memory study university</code>).</li>\n                  <li>Wrap an <strong>exact phrase in quotation marks</strong> (<code>\"cold drinks freeze brain nerves\"</code>) to locate the original source.</li>\n                  <li>Use a <strong>minus sign (-)</strong> to exclude ads or shops (e.g., <code>ice water memory -shop -tea</code>).</li>\n                </ul>\n              </li>\n              <li><strong>Cross-Check Before Sharing:</strong> Verify on at least two independent medical or university websites (such as <code>.edu</code>, <code>.ac.th</code>, or WHO/Ministry of Health).</li>\n            </ol>\n          </div>\n        </div>\n        "}, {"id": 6, "code": "Unit 6", "title": "Public Policy Forum: Should Primary Schools Ban Single-Use Plastics?", "subtitle": "Multiple-Source Debate & Conflict Resolution (OECD PISA Chicken Forum Model)", "format": "Multiple Texts (News Brief + 3 Forum Posts) · Public", "recommendedMin": 12, "stimulusHtml": "\n        <div class=\"stim-intro\">Read the local news brief and the three responses posted on the Phitsanulok Education Community Forum. Pay attention to each author's role, evidence, and potential bias.</div>\n        <div class=\"source-box news-box\">\n          <div class=\"source-header news-hdr\">TEXT A — LOCAL NEWS BRIEF (Phitsanulok Daily, 2 Dec 2026)</div>\n          <p><strong>City Considers Total Single-Use Plastic Ban in Primary Schools:</strong> Starting next semester, the Phitsanulok Municipal Education Office proposes banning all single-use plastic cups, straws, and foam food boxes across 42 primary schools. Pilot data from three schools showed a <strong>72% drop in daily canteen trash weight</strong> within two months. However, officials noted that dishwashing water use rose by 18%, and smaller schools reported needing upfront funds for stainless-steel trays.</p>\n        </div>\n        <div class=\"forum-stack\">\n          <div class=\"forum-post\">\n            <div class=\"forum-meta\"><strong>TEXT B — Post by Namo (Grade 5 Student Council President)</strong> · <em>Posted 2 Dec, 18:10</em></div>\n            <p>\"I strongly support an immediate 100% ban! At our school, wind blows lightweight plastic bags straight into the drainage ditch behind the soccer field. If students just bring their own stainless-steel bottles and lunchboxes, the school won't have to spend a single baht on trays or dishwashing. Anyone who opposes this ban simply doesn't care about the environment.\"</p>\n          </div>\n          <div class=\"forum-post\">\n            <div class=\"forum-meta\"><strong>TEXT C — Post by Auntie Mali (School Canteen Vendor, 14 years)</strong> · <em>Posted 2 Dec, 19:05</em></div>\n            <p>\"I care deeply about keeping our campus clean, but a sudden overnight ban will hurt families and vendors. Last month I tried paper cups, and they cost 3 baht more per drink—if I raise prices, low-income students can't afford lunch. Plus, 30% of our younger students forget their reusable bottles at home on Mondays. We need a <strong>phased 6-month transition</strong> with a school-funded cup-lending station before a full ban.\"</p>\n          </div>\n          <div class=\"forum-post\">\n            <div class=\"forum-meta\"><strong>TEXT D — Post by Dr. Chanon (Environmental Systems Researcher, Naresuan Univ.)</strong> · <em>Posted 3 Dec, 08:20</em></div>\n            <p>\"Life-cycle studies show reusable stainless-steel containers beat single-use plastics environmentally <em>only if</em> each container is reused at least 35–50 times and washed efficiently in shared basins rather than under running taps. Paper cups lined with hidden plastic film actually cannot be recycled in Thailand. Therefore, the municipal pilot's 72% trash drop is real progress—provided schools pair reusable lending systems with water-saving washing stations.\"</p>\n          </div>\n        </div>\n        "}];
+const QUESTIONS = [{"id": 1, "unit": 1, "tier": 1, "b": -1.63, "pisa": "Locate Information", "ksa": "K", "cer": "Functional", "stem": "According to Notice A, what happens if a robotics team uploads its safety checklist on Friday, 15 January?", "options": ["Their project will be displayed, but the judges will not score it.", "Their project will be rejected and removed from the exhibition hall.", "Their project will be judged normally because the deadline is Saturday.", "Their team must switch from a robotics project to a poster project."], "answer": 0, "evidence": "Notice A states robotics checklists are due Thursday, 14 Jan at 16:00; late entries 'will still be displayed in the exhibition hall, but will not be scored by the judging panel.'", "distractor": "Option C confuses the poster deadline (Saturday) with the robotics deadline (Thursday)."}, {"id": 2, "unit": 1, "tier": 1, "b": -1.43, "pisa": "Locate Information", "ksa": "K", "cer": "Functional", "stem": "Based on Notice B, what should swimmers do tomorrow afternoon at 16:30?", "options": ["Report to the indoor pool for the fitness class.", "Bring their kickboard to the outdoor deck.", "Do not attend, because the afternoon class is moved to Sunday.", "Arrive early to help repaint the outdoor pool deck."], "answer": 2, "evidence": "Coach Ploy writes: 'The afternoon fitness class at 16:30 is cancelled, NOT moved—we'll make it up on Sunday instead.'", "distractor": "Option A confuses the morning lap session (moved indoors) with the afternoon fitness class (cancelled)."}, {"id": 3, "unit": 1, "tier": 1, "b": -1.23, "pisa": "Understand", "ksa": "S", "cer": "Functional", "stem": "On a Friday, Pim buys a 35-baht smoothie at the school canteen using her own reusable cup with a lid. According to Notice C, how much will Pim pay?", "options": ["30 baht, because she brought a clean reusable cup with a lid.", "35 baht, and the canteen will donate 5 baht to the Nan River Clean-Up Fund.", "40 baht, because 5 baht is added to her bill for the charity fund.", "35 baht, because reusable cups are not accepted on Fridays."], "answer": 1, "evidence": "Notice C specifies the 5-baht discount is Mon–Thu only; on Fridays, '5 baht per drink is donated to the Nan River Clean-Up Fund instead of being taken off your bill.'", "distractor": "Option A ignores the Monday–Thursday exception; Option C misreads donation as a surcharge."}, {"id": 4, "unit": 1, "tier": 1, "b": -1.03, "pisa": "Understand", "ksa": "K", "cer": "Functional", "stem": "In Notice D, which student is allowed to take a storybook home from the Book Swap on Wednesday?", "options": ["A student who brings two clean English science workbooks.", "A student who forgets to bring books but promises to browse quietly.", "A student who brings one storybook with two torn pages.", "A student who brings two intact English graphic novels."], "answer": 3, "evidence": "Notice D states: 'Graphic novels and non-fiction books are welcome, provided they have no torn pages. Textbooks and workbooks cannot be accepted.'", "distractor": "Options A, B, and D each violate one explicit eligibility condition."}, {"id": 5, "unit": 1, "tier": 2, "b": -0.03, "pisa": "Locate Information", "ksa": "S", "cer": "Functional", "stem": "According to Notice E, which combination of visitor and action is permitted inside the Folklore Museum?", "options": ["An 11-year-old student taking flash-free photos in Hall 3.", "An 11-year-old student with a school ID borrowing an audio headset for free.", "A 13-year-old student with a school ID borrowing an audio headset for free.", "A parent taking flash photography in Hall 1."], "answer": 1, "evidence": "Notice E states headsets are 'free for students under 12 when showing a school ID card' and bans all cameras in Hall 3 and flash in Halls 1–2.", "distractor": "Option C misses the 'under 12' age constraint; Option A misses the total camera ban in Hall 3."}, {"id": 6, "unit": 1, "tier": 2, "b": 0.27, "pisa": "Understand", "ksa": "S", "cer": "Functional", "stem": "A passenger needs to reach the Night Bazaar at 13:30 today. Based on Notice F, what is the best way to get there?", "options": ["Stay on Route 4 until it reaches the Night Bazaar directly.", "Wait until 15:00 because Route 4 stops operating completely during midday.", "Walk from the Clock Tower stop because Route 4 still stops there.", "Take Route 4 to Central Station and transfer free to Route 7."], "answer": 3, "evidence": "Notice F states Route 4 skips Clock Tower and Night Bazaar from 09:00–15:00; passengers needing Night Bazaar during midday 'should transfer free to Route 7 at Central Station.'", "distractor": "Option B overgeneralizes skipped stops as a full service shutdown."}, {"id": 7, "unit": 2, "tier": 1, "b": -1.33, "pisa": "Locate Information", "ksa": "K", "cer": "Functional", "stem": "Which train offers the shortest travel time from Phitsanulok to Bangkok on a Wednesday?", "options": ["ER-105 (3 hours 30 minutes)", "ER-101 (4 hours 30 minutes)", "ER-113 (3 hours 30 minutes)", "ER-109 (5 hours 45 minutes)"], "answer": 0, "evidence": "ER-105 departs 08:30 and arrives 12:00 (3h 30m) and operates Mon–Fri. ER-113 runs Sat–Sun & Holidays only.", "distractor": "Option C has the same duration but violates the Wednesday constraint."}, {"id": 8, "unit": 2, "tier": 1, "b": -1.13, "pisa": "Locate Information", "ksa": "K", "cer": "Functional", "stem": "A traveler wants to bring a small pet in a sealed carrier on Saturday. Which train is the ONLY option allowed by the policy?", "options": ["ER-101 (Rapid Eco)", "ER-113 (Super Express)", "ER-109 (Scenic Local)", "ER-117 (Evening Eco)"], "answer": 2, "evidence": "Under Baggage & Pets: 'Small pets in sealed carriers are allowed on Scenic Local only.' ER-109 is the Scenic Local train.", "distractor": "Tests precise scanning of footnote exceptions rather than guessing by service speed."}, {"id": 9, "unit": 2, "tier": 1, "b": -0.83, "pisa": "Locate Information", "ksa": "S", "cer": "Functional", "stem": "A 10-year-old student with a valid school ID wants to travel on Sunday with an 11 kg folding bicycle packed in a bag and arrive in Bangkok before 17:00. Which train must she take?", "options": ["ER-113 (Departs 13:45, Arrives 17:15)", "ER-105 (Departs 08:30, Arrives 12:00)", "ER-101 (Departs 06:15, Arrives 10:45)", "ER-117 (Departs 17:10, Arrives 21:40)"], "answer": 2, "evidence": "ER-101 runs daily, arrives at 10:45 (before 17:00), and Rapid Eco permits packed folding bikes up to 12 kg. ER-109 also fits, isn't listed; ER-105 doesn't run Sunday/bans bikes; ER-113 bans bikes and arrives after 17:00.", "distractor": "Requires filtering three simultaneous constraints: day, arrival time, and bicycle policy."}, {"id": 10, "unit": 2, "tier": 2, "b": 0.07, "pisa": "Understand", "ksa": "S", "cer": "Functional", "stem": "Four adults plan to travel together from Phitsanulok to Bangkok on ER-101 (Rapid Eco). How much will they pay in total after any eligible discount?", "options": ["1,292 THB", "1,520 THB", "1,040 THB", "884 THB"], "answer": 0, "evidence": "4 adults × 380 THB = 1,520 THB. Group Eco-Discount (15% off for 4+ on Rapid Eco) = 1,520 × 0.85 = 1,292 THB.", "distractor": "Option B forgets the 15% group discount; Options C/D erroneously apply student fares to adults."}, {"id": 11, "unit": 2, "tier": 2, "b": 0.47, "pisa": "Understand", "ksa": "S", "cer": "Functional", "stem": "A teacher (adult) and three 11-year-old students with school IDs ride ER-117 together. Which fare option gives them the LOWEST legal total price?", "options": ["Buying 4 adult tickets with the 15% Group Eco-Discount (1,292 THB).", "Buying 4 student tickets because the group is a school trip (1,040 THB).", "Buying 1 adult ticket and 3 student tickets AND applying the 15% Group Eco-Discount (986 THB).", "Buying 1 adult ticket and 3 student tickets with no group discount (1,160 THB)."], "answer": 3, "evidence": "1 adult (380) + 3 students (3×260 = 780) = 1,160 THB, which is cheaper than 4 adults with 15% off (1,292 THB). Option C is illegal because Group Discount 'does not combine with Student Fares.'", "distractor": "Option C is the classic rule-violation trap (stacking non-combinable discounts)."}, {"id": 12, "unit": 2, "tier": 3, "b": 1.27, "pisa": "Evaluate & Reflect", "ksa": "S", "cer": "Functional", "stem": "Why does the Eco-Rail policy most likely require a 2-hour advance reservation and ban folding bicycles specifically on ER-105 and ER-113?", "options": ["Because Super Express trains travel on weekends only and have fewer staff.", "Because Super Express trains prioritize fast, limited-stop turnaround and high-density seating over bulky cargo.", "Because folding bicycles weigh more than 20 kg and damage electric train engines.", "Because the rail company wants to force all cyclists to pay higher Scenic Local fares."], "answer": 1, "evidence": "Table 1 shows ER-105 and ER-113 are 'Super Express' with only 2 stops and the fastest 3.5-hour transit, logically explaining strict seating reservation and bulky-item limits.", "distractor": "Option A is false (ER-105 is Mon–Fri); Option C contradicts the 12 kg limit; Option D is false (Scenic Local is the cheapest fare)."}, {"id": 13, "unit": 3, "tier": 1, "b": -1.13, "pisa": "Locate Information", "ksa": "K", "cer": "Functional", "stem": "In Paragraph [2], how did Khao's grandfather originally obtain the brass compass?", "options": ["He bought it from a tourist near the main bridge.", "He received it as a prize for winning a market contest.", "He built it himself while working with Uncle Boon.", "He traded two sacks of rice for it forty years earlier."], "answer": 3, "evidence": "Paragraph [2]: 'Your grandfather traded two sacks of rice for this forty years ago,' Uncle Boon said.", "distractor": "Tests baseline literal comprehension in a narrative text."}, {"id": 14, "unit": 3, "tier": 1, "b": -0.93, "pisa": "Understand", "ksa": "K", "cer": "Functional", "stem": "In Paragraph [3], why does the author describe the compass needle as 'shivering'?", "options": ["To show that the market air was freezing cold before the storm.", "To reflect Khao's initial view of the compass as old, fragile, and unreliable compared to smartphones.", "To warn readers that the compass was broken and pointed in the wrong direction.", "To explain why Uncle Boon wanted to get rid of the compass."], "answer": 1, "evidence": "Paragraph [3] pairs 'useless antique' and 'smartphone maps' with 'a shivering metal needle,' expressing Khao's skepticism.", "distractor": "Option C is contradicted by Paragraph [5], where the needle steadies accurately north."}, {"id": 15, "unit": 3, "tier": 1, "b": -0.73, "pisa": "Understand", "ksa": "S", "cer": "Functional", "stem": "How did Khao actually use the compass in Paragraph [5] to guide the tourist family?", "options": ["He read the name of the main bridge engraved on the back of the compass.", "He used it as a flashlight to see through the dark alleys.", "He combined its north direction with his own local knowledge of where the bridge lay relative to the temple wall.", "He followed the compass needle straight into the flooded footpath."], "answer": 2, "evidence": "Paragraph [5]: 'not pointing to a street name, of course, but anchoring north toward the river bend. Knowing the main bridge lay two hundred meters north of the temple wall...'", "distractor": "Tests integration of tool function + local knowledge."}, {"id": 16, "unit": 3, "tier": 2, "b": -0.13, "pisa": "Understand", "ksa": "S", "cer": "Claim", "stem": "[CER – Claim] Which claim about Khao's emotional change from Paragraph [1] to Paragraph [6] is best supported by the story?", "options": ["He changes from resenting his early-morning market work to appreciating its real-world value and purpose.", "He changes from enjoying tamarind selling to wanting to become a clockmaker like Uncle Boon.", "He changes from fearing thunderstorms to hoping for rain every Saturday.", "He changes from trusting his grandmother to feeling disappointed in the other market vendors."], "answer": 0, "evidence": "In [1] Khao 'hated waking up at five o'clock'; in [6] 'the market no longer looked like a chore that stole his Saturday mornings.'", "distractor": "Options B, C, and D introduce unsupported claims not grounded in the narrative arc."}, {"id": 17, "unit": 3, "tier": 2, "b": 0.17, "pisa": "Understand", "ksa": "A", "cer": "Evidence", "stem": "[CER – Evidence] Claim: 'Khao helped the tourist family out of genuine empathy rather than a desire for financial reward.' Which detail from the story provides the strongest direct evidence for this claim?", "options": ["Khao shook his head and refused the crisp banknote the father offered him.", "Khao slipped the brass compass into his apron pocket and forgot about it.", "Khao's fingers smelled of sticky tamarind paste and river mist.", "Three other vendors were busy tying down their tarps during the downpour."], "answer": 0, "evidence": "Paragraph [6]: 'the father tried to press a crisp banknote into Khao's palm. Khao shook his head, feeling an unfamiliar warmth beneath his soaked shirt.'", "distractor": "Self-contained CER Evidence item assessing objective recognition of ethical motivation."}, {"id": 18, "unit": 3, "tier": 2, "b": 0.57, "pisa": "Evaluate & Reflect", "ksa": "A", "cer": "Reasoning", "stem": "[CER – Reasoning] In Paragraph [6], Khao reflects that 'tools—and people—only seem outdated until the power goes out.' What logical reasoning connects the events of the story to this reflection?", "options": ["Modern smartphones are poorly made and should never be used during rainy weather.", "Tourists should never visit riverside markets without carrying cash and raincoats.", "Elderly clockmakers understand weather forecasts better than younger market vendors.", "Traditional skills and older tools hold hidden resilience that becomes essential when modern conveniences fail."], "answer": 3, "evidence": "Both the dead smartphone (modern convenience failing in the blackout) and Khao's underappreciated market knowledge + brass compass (traditional resilience) directly warrant Option B.", "distractor": "Option A is an extreme overgeneralization; Options C and D miss the thematic metaphor."}, {"id": 19, "unit": 3, "tier": 3, "b": 1.47, "pisa": "Evaluate & Reflect", "ksa": "S", "cer": "Claim", "stem": "[CER – Claim] Why did the author include the detail in Paragraph [4] that three hurrying vendors did not stop to help the tourists?", "options": ["To prove that market vendors in Wat Yai are unkind to foreign visitors.", "To create a structural contrast that highlights Khao's calm initiative and civic responsibility under pressure.", "To show that the other vendors did not speak English and could not understand the question.", "To explain why the tourists' smartphone battery had run out."], "answer": 1, "evidence": "Paragraph [4] notes the vendors were 'too busy tying down tarps to stop' (not malicious), serving as a narrative foil that accentuates Khao's composure and helpfulness in [5].", "distractor": "Option A overstates intent ('unkind'); Option C invents a language barrier not mentioned in the text."}, {"id": 20, "unit": 4, "tier": 1, "b": -0.93, "pisa": "Locate Information", "ksa": "K", "cer": "Functional", "stem": "According to Table 2, which study zone achieved the highest dry-season groundwater gain?", "options": ["Zone A (+0%)", "Zone B (+12%)", "Zone C (+28%)", "Zone D (+19%)"], "answer": 2, "evidence": "Table 2 directly lists Zone C with +28% Dry-Season Groundwater Gain.", "distractor": "Baseline tabular data extraction."}, {"id": 21, "unit": 4, "tier": 1, "b": -0.63, "pisa": "Understand", "ksa": "K", "cer": "Claim", "stem": "[CER – Claim] According to Paragraph [1] and Table 2's footnote, what is the main unintended drawback of relying on concrete floodwalls alone (Zone A)?", "options": ["Concrete floodwalls completely fail to reduce flood depth inside Zone A.", "Concrete floodwalls cause underground aquifers to overflow during the dry season.", "Concrete floodwalls speed up river flow and worsen flooding for communities downstream.", "Concrete floodwalls cost less to maintain than wetlands, so towns neglect canal cleaning."], "answer": 2, "evidence": "Paragraph [1] states walls 'speed up water flow, pushing higher flood peaks downstream,' confirmed by Table 2's footnote (+11 cm increase 5 km downstream).", "distractor": "Option A contradicts the 18 cm inside reduction; Option D reverses the cost data (14.5M vs 4.2–6.1M)."}, {"id": 22, "unit": 4, "tier": 2, "b": -0.23, "pisa": "Understand", "ksa": "S", "cer": "Evidence", "stem": "[CER – Evidence] Claim: 'Restored wetlands are more cost-effective per centimeter of flood-depth reduction than concrete floodwalls.' Which pair of figures from Table 2 best supports this claim?", "options": ["Zone C (110 hectares) compared with Zone D (125 hectares).", "Zone A (14.5M THB for 18 cm) compared with Zone C (5.8M THB for 44 cm).", "Zone B (+12% groundwater) compared with Zone D (+19% groundwater).", "Zone A (0 hectares) compared with Zone B (45 hectares)."], "answer": 1, "evidence": "Comparing Zone A (14.5M THB for 18 cm) and Zone C (5.8M THB for 44 cm) directly links both variables in the claim: cost AND flood-depth reduction.", "distractor": "Options B, C, and D cite real table values that do not measure cost-effectiveness."}, {"id": 23, "unit": 4, "tier": 2, "b": 0.27, "pisa": "Understand", "ksa": "S", "cer": "Reasoning", "stem": "[CER – Reasoning] Why did Zone D (125 hectares of wetland) achieve a SMALLER flood-depth reduction (29 cm) than Zone C (110 hectares, 44 cm)?", "options": ["Because Zone D spent less money on annual maintenance than Zone C.", "Because Zone D had concrete walls built around its reeds.", "Because wetlands larger than 120 hectares cannot absorb monsoon rainwater.", "Because clogged upstream drainage canals restricted excess water from flowing properly into Zone D's wetland."], "answer": 3, "evidence": "Table 2 labels Zone D 'Large Wetland (Clogged Canals)', and Paragraph [3] warns that wetlands are undermined when 'upstream drainage canals remain blocked with plastic waste.'", "distractor": "Option A contradicts Table 2 (Zone D spent 6.1M > 5.8M); Option C invents a false threshold."}, {"id": 24, "unit": 4, "tier": 2, "b": 0.67, "pisa": "Evaluate & Reflect", "ksa": "S", "cer": "Evidence", "stem": "[CER – Evidence] A student claims: 'Simply increasing wetland area ALWAYS guarantees greater flood reduction.' Which comparison in Table 2 directly REFUTES the word 'ALWAYS' in this claim?", "options": ["Comparing Zone C (110 ha, 44 cm) with Zone D (125 ha, 29 cm).", "Comparing Zone B (45 ha, 26 cm) with Zone C (110 ha, 44 cm).", "Comparing Zone A (0 ha, 18 cm) with Zone B (45 ha, 26 cm).", "Comparing Zone A (+0% groundwater) with Zone C (+28% groundwater)."], "answer": 0, "evidence": "Zone D has MORE wetland area than Zone C (125 ha > 110 ha) yet LESS flood reduction (29 cm < 44 cm), directly refuting an unqualified 'ALWAYS' claim.", "distractor": "Options A and B support the general trend rather than refuting the 'ALWAYS' overclaim."}, {"id": 25, "unit": 4, "tier": 3, "b": 1.37, "pisa": "Evaluate & Reflect", "ksa": "S", "cer": "Reasoning", "stem": "[CER – Reasoning] Why do hydrologists in Paragraph [2] recommend COMBINING floodwalls with restored wetlands instead of demolishing all concrete walls immediately?", "options": ["Because concrete walls recharge underground aquifers faster than wetlands do.", "Because floodwalls provide targeted local protection during extreme storms while wetlands absorb excess volume and prevent downstream surges.", "Because Table 2 proves concrete walls have the lowest maintenance cost of all four zones.", "Because wetlands only work in the dry season and dry up during monsoons."], "answer": 1, "evidence": "Synthesizing Paragraphs [1]–[3]: floodwalls protect specific neighborhoods locally, while wetlands act as sponges reducing downstream peaks—and Paragraph [3] notes wetlands alone cannot stop extreme storms.", "distractor": "Options A, C, and D each directly contradict specific facts in the passage and Table 2."}, {"id": 26, "unit": 4, "tier": 3, "b": 1.87, "pisa": "Evaluate & Reflect", "ksa": "A", "cer": "Claim", "stem": "[CER – Claim] Based on the full study, which civic action plan best reflects evidence-based environmental stewardship for a Phitsanulok community?", "options": ["Restore seasonal wetlands AND launch regular community canal clean-ups to prevent plastic blockages.", "Build taller concrete walls in Zone A and ignore downstream towns since Zone A is protected.", "Replace all wetlands with paved parking lots to eliminate the 5.8M THB maintenance cost.", "Stop monitoring groundwater levels because flood depth is the only metric that matters."], "answer": 0, "evidence": "Directly integrates Paragraph [3] (wetlands + keeping drainage canals free of plastic waste) and Table 2 (Zone C vs. Zone D performance).", "distractor": "Objectively assesses environmental stewardship (A) strictly anchored to the study's dual finding."}, {"id": 27, "unit": 5, "tier": 1, "b": -0.63, "pisa": "Understand", "ksa": "K", "cer": "Functional", "stem": "According to Source 2 (Rule 3), why should a student add '-shop -tea' to a web search about ice water and memory?", "options": ["To find the cheapest online stores selling herbal tea.", "To search for exact phrases containing the words 'shop' and 'tea'.", "To remove commercial advertisements and tea-shop pages from the search results.", "To restrict search results to social-media infographics only."], "answer": 2, "evidence": "Source 2, Rule 3 explicitly explains: 'Use a minus sign (-) to exclude ads or shops (e.g., ice water memory -shop -tea).'", "distractor": "Tests precise understanding of digital search operators."}, {"id": 28, "unit": 5, "tier": 2, "b": -0.13, "pisa": "Understand", "ksa": "K", "cer": "Functional", "stem": "In Source 2 (Rule 3), what is the exact purpose of placing quotation marks around \"cold drinks freeze brain nerves\"?", "options": ["To prove that the phrase is a verified scientific quotation.", "To tell the search engine to exclude those five words.", "To translate the phrase into Thai automatically.", "To find web pages that contain that exact phrase word-for-word so you can trace its origin."], "answer": 3, "evidence": "Source 2, Rule 3: 'Wrap an exact phrase in quotation marks... to locate the original source.'", "distractor": "Option A confuses search syntax with truth verification."}, {"id": 29, "unit": 5, "tier": 2, "b": 0.17, "pisa": "Understand", "ksa": "S", "cer": "Evidence", "stem": "[CER – Evidence] Claim: 'Source 1 has a financial conflict of interest that lowers its credibility.' Which detail in Source 1 directly proves this claim?", "options": ["The post has been shared 48,200 times by readers.", "The post uses exclamation marks in its headline.", "The post mentions that exams require strong memory power.", "The post is published by @SuperBrainKids_Shop and sells Warm Herbal Brain-Boost Tea for 390 THB/box."], "answer": 3, "evidence": "Source 1 is posted by a shop account selling 390 THB tea ('Buy 2 boxes today for 10% off'), matching Source 2 Rule 1 ('Posts selling a product... often exaggerate fear to drive sales').", "distractor": "Option A is popularity (not conflict of interest); Option B is tone (not financial motive)."}, {"id": 30, "unit": 5, "tier": 2, "b": 0.37, "pisa": "Evaluate & Reflect", "ksa": "S", "cer": "Evidence", "stem": "[CER – Evidence] Applying Source 2 (Rule 2), which combination of flaws makes Source 1's 'survey of 12 people' scientifically UNRELIABLE?", "options": ["It was conducted in Thailand and lasted longer than one day.", "It tested warm tea instead of cold tea and offered a 10% discount.", "It used a tiny sample size (12 people), relied on subjective feelings ('felt smarter'), and listed no university or journal reference.", "It did not include enough exclamation marks or share counts."], "answer": 2, "evidence": "Source 2 Rule 2 requires: naming a journal/university, testing a large sample, and measuring results objectively rather than 'feeling smarter.' Source 1 fails all three.", "distractor": "Tests systematic application of Source 2 criteria to Source 1 evidence."}, {"id": 31, "unit": 5, "tier": 2, "b": 0.67, "pisa": "Evaluate & Reflect", "ksa": "S", "cer": "Reasoning", "stem": "[CER – Reasoning] Why is the fact that Source 1 was 'Shared 48,200 times' NOT valid reasoning to trust its medical claim?", "options": ["Because high share counts measure viral attention or fear—not scientific accuracy or independent verification.", "Because posts shared over 10,000 times are automatically deleted by doctors.", "Because only university websites are allowed to be shared on social media.", "Because 48,200 people is too small a number for a scientific sample."], "answer": 0, "evidence": "Source 2 Rule 1 notes urgent fear-based posts drive shares/clicks, and Rule 4 states reliability depends on independent scientific/medical verification—not popularity.", "distractor": "Option D confuses social-media shares with a controlled scientific sample."}, {"id": 32, "unit": 5, "tier": 3, "b": 1.57, "pisa": "Evaluate & Reflect", "ksa": "A", "cer": "Claim", "stem": "[CER – Claim] Your aunt forwards Source 1 to your family chat saying, 'Stop drinking cold water before your exam tomorrow!' Which response best demonstrates responsible digital citizenship based on Source 2?", "options": ["Forward the infographic to your classmates immediately just in case it is true.", "Politely pause before sharing, check two independent health/university websites using neutral keywords, and share verified findings with your aunt.", "Reply rudely that anyone who believes social media posts is foolish.", "Buy one box of the herbal tea to test whether you feel smarter before replying."], "answer": 1, "evidence": "Applies Source 2 Rules 3–4 (verify with neutral keywords on two independent `.edu`/health sites before sharing) while maintaining respectful communication.", "distractor": "Objective situational judgment (A) distinguishing epistemic vigilance from panic (A), disrespect (B), or falling for the ad (D)."}, {"id": 33, "unit": 5, "tier": 3, "b": 2.07, "pisa": "Evaluate & Reflect", "ksa": "A", "cer": "Reasoning", "stem": "[CER – Reasoning] Why does Source 1 include the sentence 'Doctors don't want you to know this simple secret—SHARE NOW before this post is deleted!'?", "options": ["To trigger urgency and distrust of experts so readers share the post emotionally before fact-checking it.", "To help students remember to back up their school files before exams.", "To warn readers that the Phitsanulok School Media Literacy Network deletes medical journals.", "To provide an objective citation showing that doctors reviewed the herbal tea."], "answer": 0, "evidence": "Source 2 Rule 1 identifies 'demanding urgent shares' and exaggerating fear as manipulation tactics to bypass critical evaluation and drive clicks/sales.", "distractor": "High-difficulty rhetorical-intent & epistemic-vigilance reasoning item."}, {"id": 34, "unit": 6, "tier": 1, "b": -0.53, "pisa": "Understand", "ksa": "K", "cer": "Functional", "stem": "According to Text A, what were TWO operational side effects observed during the three-school plastic-ban pilot?", "options": ["Canteen trash rose by 72%, and drink prices rose by 3 baht.", "Dishwashing water use rose by 18%, and smaller schools needed upfront funds for stainless-steel trays.", "30% of students forgot their lunchboxes, and paper cups clogged drains.", "42 primary schools closed their canteens for two months."], "answer": 1, "evidence": "Text A directly states: 'dishwashing water use rose by 18%, and smaller schools reported needing upfront funds for stainless-steel trays.'", "distractor": "Options A and C mix figures from Texts C and B into Text A (wrong-source attribution trap)."}, {"id": 35, "unit": 6, "tier": 2, "b": -0.03, "pisa": "Understand", "ksa": "S", "cer": "Functional", "stem": "On which point do BOTH Auntie Mali (Text C) and Dr. Chanon (Text D) agree?", "options": ["An immediate overnight 100% ban with zero school funding is the best solution.", "Paper cups are an affordable, easily recycled substitute for plastic cups in Thailand.", "Students who oppose the ban do not care about the environment.", "A school-supported reusable cup-lending system is an important part of making the transition succeed."], "answer": 3, "evidence": "Text C proposes 'a school-funded cup-lending station'; Text D concludes the 72% trash drop is progress 'provided schools pair reusable lending systems with water-saving washing stations.'", "distractor": "Cross-text corroboration across two different stakeholder perspectives."}, {"id": 36, "unit": 6, "tier": 2, "b": 0.37, "pisa": "Understand", "ksa": "S", "cer": "Evidence", "stem": "[CER – Evidence] Claim: 'Switching from single-use plastic cups to disposable paper cups is NOT a good long-term solution.' Which combined evidence from Texts C and D supports this claim?", "options": ["Paper cups blow into soccer-field ditches (Text B) and increase dishwashing water by 18% (Text A).", "Paper cups must be reused 35–50 times (Text D) and 30% of students forget them on Mondays (Text C).", "Paper cups cost 3 baht more per drink (Text C) and have hidden plastic film that prevents recycling in Thailand (Text D).", "Paper cups are banned in all 42 municipal schools starting tomorrow (Text A)."], "answer": 2, "evidence": "Text C gives the cost evidence (+3 baht/drink); Text D gives the environmental evidence ('lined with hidden plastic film actually cannot be recycled in Thailand').", "distractor": "Option B misattributes stainless-steel reuse counts and reusable-bottle forgetfulness to paper cups."}, {"id": 37, "unit": 6, "tier": 2, "b": 0.57, "pisa": "Evaluate & Reflect", "ksa": "S", "cer": "Evidence", "stem": "[CER – Evidence] Namo (Text B) claims: 'The school won't have to spend a single baht on trays or dishwashing.' Which pieces of evidence from Texts A and C DIRECTLY contradict Namo's claim?", "options": ["Pilot schools reduced canteen trash weight by 72% (Text A) and wind blows bags into ditches (Text B).", "Stainless-steel containers must be reused 35–50 times (Text D) and Auntie Mali has worked for 14 years (Text C).", "Smaller schools needed upfront funds for trays with 18% higher dishwashing water use (Text A), and 30% of younger students forget reusable bottles on Mondays (Text C).", "The Municipal Education Office oversees 42 primary schools in Phitsanulok (Text A)."], "answer": 2, "evidence": "Directly confronts Namo's zero-cost assumption with empirical pilot costs/water data (Text A) and real-world student forgetfulness rates (Text C).", "distractor": "Classic PISA 'Detect and Handle Conflict' across multiple texts."}, {"id": 38, "unit": 6, "tier": 2, "b": 0.77, "pisa": "Evaluate & Reflect", "ksa": "A", "cer": "Reasoning", "stem": "[CER – Reasoning] Evaluate the final sentence of Namo's post (Text B): 'Anyone who opposes this ban simply doesn't care about the environment.' Why is this reasoning flawed?", "options": ["Because Dr. Chanon proved that single-use plastics are better for the environment than stainless steel.", "Because Namo is a Grade 5 student and students are not allowed to post on municipal forums.", "Because single-use plastic bags do not actually cause litter in school drainage ditches.", "Because it attacks people's motives instead of addressing practical equity and cost concerns raised by stakeholders like Auntie Mali."], "answer": 3, "evidence": "Auntie Mali explicitly states 'I care deeply about keeping our campus clean' while raising legitimate affordability and operational concerns—exposing Namo's false-dilemma / ad hominem reasoning.", "distractor": "Assesses objective recognition of fair civic argumentation (A) without taking a subjective political side."}, {"id": 39, "unit": 6, "tier": 3, "b": 1.77, "pisa": "Evaluate & Reflect", "ksa": "A", "cer": "Reasoning", "stem": "[CER – Reasoning] Why is Dr. Chanon's post (Text D) the most balanced scientific anchor for resolving the disagreement between Namo (Text B) and Auntie Mali (Text C)?", "options": ["Because Dr. Chanon cites life-cycle thresholds (35–50 reuses, efficient shared washing) that validate the environmental goal while specifying the infrastructure needed to make it work fairly.", "Because Dr. Chanon dismisses the pilot's 72% trash reduction as fake news.", "Because Dr. Chanon agrees 100% with Namo that schools should never spend money on trays.", "Because Dr. Chanon is a university researcher, so his personal opinion never requires evidence."], "answer": 0, "evidence": "Text D synthesizes quantitative life-cycle conditions with the operational realities of Texts A and C, bridging environmental impact and practical feasibility.", "distractor": "Option D is an appeal-to-authority trap—credibility comes from his cited evidence, not title alone."}, {"id": 40, "unit": 6, "tier": 3, "b": 2.27, "pisa": "Evaluate & Reflect", "ksa": "A", "cer": "Claim", "stem": "[CER – Claim] Imagine you are advising the Phitsanulok Municipal Education Office after reading all four texts (A–D). Which policy recommendation BEST resolves every documented conflict across the texts?", "options": ["Cancel the plastic ban permanently because dishwashing uses 18% more water.", "Implement a 6-month phased transition funding stainless-steel cup-lending stations and water-saving wash basins, ensuring low-income students face no price hike while achieving ≥35–50 reuses.", "Replace all plastic cups with disposable paper cups across all 42 schools.", "Enforce a strict ban next Monday and fine students who forget their reusable bottles."], "answer": 1, "evidence": "Integrates Text A (funding + water use), Text B (eliminating plastic litter), Text C (6-month phase-in + lending station + protecting low-income affordability), and Text D (≥35–50 reuses + shared wash basins, avoiding non-recyclable paper cups).", "distractor": "Peak Tier-3 (+2.4 logit) multi-source synthesis & objective civic judgment item."}];
+const STORAGE_KEY = "plk_g5_pisa_ksa_cer_rasch_v1";
+const EXAM_SECONDS = 60 * 60;
+const CUTOFF_SCORE = 34;
+const CUTOFF_THETA = 2.20;
+const LETTERS = ["A", "B", "C", "D"];
+
+let state = {
+  phase: "start",
+  candidate: { name: "Pudtan", id: "PLK-G5-0025", school: "Phitsanulok Grade 5 Bilingual Program" },
+  activeUnit: 1,
+  answers: {},
+  flagged: {},
+  secondsLeft: EXAM_SECONDS,
+  submittedAt: null,
+  reviewFilter: "all"
+};
+
+let timerHandle = null;
+let modalConfirmAction = null;
+let lastReport = null;
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) { return null; }
+}
+function clearSavedState() {
+  try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+}
+
+function fmtTime(sec) {
+  const s = Math.max(0, sec);
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+}
+
+function showModal(title, body, confirmLabel, onConfirm) {
+  document.getElementById("modalTitle").textContent = title;
+  document.getElementById("modalBody").textContent = body;
+  document.getElementById("btnModalConfirm").textContent = confirmLabel;
+  modalConfirmAction = onConfirm;
+  document.getElementById("modalBackdrop").classList.remove("hidden");
+}
+function closeModal() {
+  document.getElementById("modalBackdrop").classList.add("hidden");
+  modalConfirmAction = null;
+}
+
+function startTimer() {
+  if (timerHandle) clearInterval(timerHandle);
+  updateTimerUI();
+  timerHandle = setInterval(() => {
+    if (state.phase !== "exam") { clearInterval(timerHandle); return; }
+    state.secondsLeft -= 1;
+    if (state.secondsLeft <= 0) {
+      state.secondsLeft = 0;
+      clearInterval(timerHandle);
+      finalizeExam();
+      return;
+    }
+    updateTimerUI();
+    if (state.secondsLeft % 5 === 0) saveState();
+  }, 1000);
+}
+
+function updateTimerUI() {
+  const el = document.getElementById("timerPill");
+  el.textContent = fmtTime(state.secondsLeft);
+  el.classList.remove("warn", "danger");
+  if (state.secondsLeft <= 300) el.classList.add("danger");
+  else if (state.secondsLeft <= 600) el.classList.add("warn");
+}
+
+function renderExam() {
+  document.getElementById("startView").classList.add("hidden");
+  document.getElementById("resultsView").classList.add("hidden");
+  document.getElementById("examView").classList.remove("hidden");
+  document.getElementById("examHud").classList.remove("hidden");
+
+  const answeredCount = Object.keys(state.answers).length;
+  document.getElementById("progressPill").textContent = "Answered: " + answeredCount + " / " + QUESTIONS.length;
+
+  // Unit tabs
+  const tabsEl = document.getElementById("unitTabs");
+  tabsEl.innerHTML = UNITS.map(u => {
+    const uQs = QUESTIONS.filter(q => q.unit === u.id);
+    const uAns = uQs.filter(q => state.answers[q.id] !== undefined).length;
+    const cls = u.id === state.activeUnit ? "unit-tab active" : "unit-tab";
+    return `<button type="button" class="${cls}" data-unit="${u.id}">
+      <div class="ut-top"><span>${u.code}</span><span>${uAns}/${uQs.length}</span></div>
+      <div class="ut-sub">${u.title}</div>
+    </button>`;
+  }).join("");
+
+  // Active unit stimulus
+  const unit = UNITS.find(u => u.id === state.activeUnit);
+  document.getElementById("stimulusPanel").innerHTML = `
+    <div class="unit-hdr">
+      <h2>${unit.code}: ${unit.title}</h2>
+      <div class="unit-meta">${unit.format} &nbsp;|&nbsp; Recommended Pace: ~${unit.recommendedMin} min</div>
+    </div>
+    ${unit.stimulusHtml}
+  `;
+
+  // Active unit questions
+  const uQuestions = QUESTIONS.filter(q => q.unit === state.activeUnit);
+  document.getElementById("questionContainer").innerHTML = uQuestions.map(q => {
+    const sel = state.answers[q.id];
+    const isFlag = !!state.flagged[q.id];
+    let cardCls = "q-card";
+    if (sel !== undefined) cardCls += " answered";
+    if (isFlag) cardCls += " flagged";
+    const optsHtml = q.options.map((opt, idx) => {
+      const oCls = sel === idx ? "opt-btn selected" : "opt-btn";
+      return `<button type="button" class="${oCls}" data-qid="${q.id}" data-opt="${idx}">
+        <span class="opt-letter">${LETTERS[idx]}</span>
+        <span>${opt}</span>
+      </button>`;
+    }).join("");
+    return `<div class="${cardCls}" id="qcard_${q.id}">
+      <div class="q-top">
+        <span class="q-num">Question ${q.id} of 40</span>
+        <button type="button" class="flag-btn ${isFlag ? "active" : ""}" data-flag="${q.id}">
+          ${isFlag ? "★ Flagged" : "☆ Flag"}
+        </button>
+      </div>
+      <p class="q-stem">${q.stem}</p>
+      <div class="opt-list">${optsHtml}</div>
+    </div>`;
+  }).join("");
+
+  document.getElementById("unitCounter").textContent = unit.code + " of " + UNITS.length;
+  document.getElementById("btnPrevUnit").disabled = state.activeUnit === 1;
+  document.getElementById("btnNextUnit").textContent = state.activeUnit === UNITS.length ? "Review & Submit →" : "Next Unit →";
+
+  // Navigator grid
+  document.getElementById("navGrid").innerHTML = QUESTIONS.map(q => {
+    let cls = "nav-cell";
+    if (state.answers[q.id] !== undefined) cls += " answered";
+    if (state.flagged[q.id]) cls += " flagged";
+    return `<button type="button" class="${cls}" data-jump="${q.id}" data-junit="${q.unit}">${q.id}</button>`;
+  }).join("");
+}
+
+// --- RASCH 1PL PSYCHOMETRIC ENGINE ---
+function normalCdf(z) {
+  const t = 1 / (1 + 0.2316419 * Math.abs(z));
+  const d = 0.3989422804014327 * Math.exp(-z * z / 2);
+  let p = d * t * (0.319381530 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
+  return z > 0 ? 1 - p : p;
+}
+
+function computePsychometrics() {
+  let raw = 0;
+  const x = [];
+  const bArr = QUESTIONS.map(q => q.b);
+  QUESTIONS.forEach(q => {
+    const ok = state.answers[q.id] === q.answer ? 1 : 0;
+    x.push(ok);
+    raw += ok;
+  });
+
+  // Adjusted raw score for extreme scores (0 or 40) so MLE stays finite
+  const targetScore = raw === 0 ? 0.4 : (raw === QUESTIONS.length ? QUESTIONS.length - 0.4 : raw);
+
+  // Newton-Raphson MLE for Rasch theta
+  let theta = 0.0;
+  for (let iter = 0; iter < 40; iter++) {
+    let sumP = 0;
+    let info = 0;
+    for (let i = 0; i < QUESTIONS.length; i++) {
+      const p = 1 / (1 + Math.exp(-(theta - bArr[i])));
+      sumP += p;
+      info += p * (1 - p);
+    }
+    const diff = targetScore - sumP;
+    if (info < 1e-6) break;
+    const step = diff / info;
+    theta += Math.max(-1.0, Math.min(1.0, step));
+    if (Math.abs(diff) < 1e-5) break;
+  }
+
+  // SEM, Infit MNSQ, Outfit MNSQ
+  let infoSum = 0;
+  let numInfit = 0;
+  let sumZ2 = 0;
+  for (let i = 0; i < QUESTIONS.length; i++) {
+    const p = 1 / (1 + Math.exp(-(theta - bArr[i])));
+    const v = Math.max(1e-6, p * (1 - p));
+    const resid = x[i] - p;
+    infoSum += v;
+    numInfit += resid * resid;
+    sumZ2 += (resid * resid) / v;
+  }
+  const sem = infoSum > 0 ? 1 / Math.sqrt(infoSum) : 0;
+  const infit = infoSum > 0 ? numInfit / infoSum : 1.0;
+  const outfit = sumZ2 / QUESTIONS.length;
+
+  // Person-fit diagnosis
+  let fitLabel = "Productive Measurement (0.70–1.30)";
+  let fitNote = "Response pattern is consistent with the Rasch difficulty ladder—reliable ability estimate.";
+  if (outfit > 1.30 || infit > 1.30) {
+    fitLabel = "Underfit / Noisy Pattern (> 1.30)";
+    fitNote = "Unexpected misses on easier Tier-1 items and/or lucky guesses on Tier-3 items detected. Review careless slips first.";
+  } else if (infit < 0.70 && outfit < 0.70) {
+    fitLabel = "Overfit / Guttman-Like (< 0.70)";
+    fitNote = "Highly predictable mastery strictly following item difficulty order.";
+  }
+
+  // Provincial cohort projection (N=5000, mu=0.0, sigma=0.854 => theta=+2.20 is P99.5, Rank ~25)
+  const zProv = (theta - 0.0) / 0.854;
+  const pct = Math.min(99.98, Math.max(0.1, normalCdf(zProv) * 100));
+  const estRank = Math.max(1, Math.min(5000, Math.round(5000 * (1 - pct / 100)) || 1));
+
+  // Sub-scores
+  function sub(pred) {
+    const arr = QUESTIONS.filter(pred);
+    const got = arr.filter(q => state.answers[q.id] === q.answer).length;
+    return { got, total: arr.length, pct: arr.length ? Math.round((got / arr.length) * 100) : 0 };
+  }
+
+  const pisa = {
+    "Locate Information": sub(q => q.pisa === "Locate Information"),
+    "Understand": sub(q => q.pisa === "Understand"),
+    "Evaluate & Reflect": sub(q => q.pisa === "Evaluate & Reflect")
+  };
+  const ksa = {
+    "K (Knowledge)": sub(q => q.ksa === "K"),
+    "S (Skills)": sub(q => q.ksa === "S"),
+    "A (Attitudes)": sub(q => q.ksa === "A")
+  };
+  const cer = {
+    "Claim (C)": sub(q => q.cer === "Claim"),
+    "Evidence (E)": sub(q => q.cer === "Evidence"),
+    "Reasoning (R)": sub(q => q.cer === "Reasoning"),
+    "Functional / Non-CER": sub(q => q.cer === "Functional")
+  };
+  const tiers = {
+    "Tier 1: Gatekeeper": sub(q => q.tier === 1),
+    "Tier 2: Competitive Core": sub(q => q.tier === 2),
+    "Tier 3: 0.5% Discriminators": sub(q => q.tier === 3)
+  };
+  const unit6 = sub(q => q.unit === 6);
+
+  const pctScore = Math.round((raw / QUESTIONS.length) * 1000) / 10;
+  const qualified = raw >= CUTOFF_SCORE;
+  const timeUsedSec = EXAM_SECONDS - state.secondsLeft;
+
+  return {
+    raw, total: QUESTIONS.length, pctScore, qualified,
+    theta, sem, infit, outfit, fitLabel, fitNote,
+    provPct: pct, estRank, timeUsedSec,
+    pisa, ksa, cer, tiers, unit6
+  };
+}
+
+function buildWrightMapSVG(rep) {
+  const W = 540, H = 290, padL = 50, padR = 26, padT = 24, padB = 34;
+  const minL = -1.8, maxL = 3.2;
+  const xScale = v => padL + ((Math.max(minL, Math.min(maxL, v)) - minL) / (maxL - minL)) * (W - padL - padR);
+
+  // Stack items sharing similar logits vertically
+  const bins = {};
+  const dots = QUESTIONS.map(q => {
+    const key = q.b.toFixed(1);
+    bins[key] = (bins[key] || 0) + 1;
+    const row = bins[key];
+    const cx = xScale(q.b);
+    const cy = H - padB - 18 - (row - 1) * 22;
+    const ok = state.answers[q.id] === q.answer;
+    const fill = ok ? "#166534" : "#991B1B";
+    return `<g>
+      <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="8.5" fill="${fill}" opacity="0.9"></circle>
+      <text x="${cx.toFixed(1)}" y="${(cy + 3).toFixed(1)}" text-anchor="middle" fill="#FFF" font-size="8.5" font-weight="700" font-family="Times New Roman">${q.id}</text>
+    </g>`;
+  }).join("");
+
+  const ticks = [-1.5, -1.0, -0.5, 0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0].map(t => {
+    const x = xScale(t).toFixed(1);
+    return `<line x1="${x}" y1="${padT}" x2="${x}" y2="${H - padB}" stroke="#E2E8F0" stroke-width="1"/>
+            <text x="${x}" y="${H - padB + 16}" text-anchor="middle" fill="#475569" font-size="10" font-family="Times New Roman">${t > 0 ? "+" + t.toFixed(1) : t.toFixed(1)}</text>`;
+  }).join("");
+
+  const cutX = xScale(CUTOFF_THETA).toFixed(1);
+  const stuX = xScale(rep.theta).toFixed(1);
+
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" height="auto" style="max-height:300px; display:block;">
+    <rect x="0" y="0" width="${W}" height="${H}" fill="#FAFCFF" rx="6"/>
+    ${ticks}
+    <line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="#64748B" stroke-width="1.5"/>
+    <text x="${(W / 2).toFixed(1)}" y="${H - 4}" text-anchor="middle" fill="#1B365D" font-size="11" font-weight="700" font-family="Times New Roman">Rasch Scale (Logits: Item Difficulty bᵢ &amp; Student Ability θ̂)</text>
+    <line x1="${cutX}" y1="${padT}" x2="${cutX}" y2="${H - padB}" stroke="#B45309" stroke-width="2" stroke-dasharray="5,3"/>
+    <text x="${cutX}" y="${padT - 6}" text-anchor="middle" fill="#B45309" font-size="10" font-weight="700" font-family="Times New Roman">Top-25 Cutoff (+2.20)</text>
+    <line x1="${stuX}" y1="${padT + 14}" x2="${stuX}" y2="${H - padB}" stroke="#1B365D" stroke-width="2.5"/>
+    <text x="${stuX}" y="${padT + 10}" text-anchor="middle" fill="#1B365D" font-size="10.5" font-weight="700" font-family="Times New Roman">You θ̂ = ${rep.theta >= 0 ? "+" : ""}${rep.theta.toFixed(2)}</text>
+    ${dots}
+  </svg>`;
+}
+
+function renderBarGroup(title, obj, colorCls) {
+  const rows = Object.entries(obj).map(([k, v]) => `
+    <div class="bar-row">
+      <div class="bar-meta"><span>${k}</span><span>${v.got} / ${v.total} (${v.pct}%)</span></div>
+      <div class="bar-track"><div class="bar-fill ${colorCls}" style="width:${v.pct}%"></div></div>
+    </div>
+  `).join("");
+  return `<div style="margin-bottom:14px;"><div style="font-weight:700; color:var(--navy); font-size:0.92rem; margin-bottom:6px; border-bottom:1px solid #E2E8F0; padding-bottom:2px;">${title}</div>${rows}</div>`;
+}
+
+function generateRecommendations(rep) {
+  const recs = [];
+  if (rep.tiers["Tier 1: Gatekeeper"].pct < 90) {
+    recs.push("<strong>Eliminate Gatekeeper Slips (Tier 1):</strong> Review multi-constraint notices and timetable footnotes carefully—Top-25 qualifiers need ≥13/14 on Tier 1 to protect the 85% floor.");
+  }
+  if (rep.pisa["Evaluate & Reflect"].pct < 80) {
+    recs.push("<strong>Strengthen PISA Evaluate &amp; Reflect:</strong> Practice distinguishing authorial intent, conflict of interest, and cross-text contradictions (Units 5–6).");
+  }
+  if (rep.cer["Reasoning (R)"].pct < 80 || rep.cer["Evidence (E)"].pct < 80) {
+    recs.push("<strong>Sharpen CER Evidence–Reasoning Links:</strong> Before selecting an option, verify that the cited row/quote directly warrants the specific claim—watch out for 'true-in-text, wrong-question' traps.");
+  }
+  if (rep.ksa["A (Attitudes)"].pct < 80) {
+    recs.push("<strong>Calibrate Objective Attitudes (A):</strong> Anchor civic and digital-safety choices strictly to text-stated verification and equity criteria rather than emotional instincts.");
+  }
+  if (rep.outfit > 1.30 || rep.infit > 1.30) {
+    recs.push("<strong>Stabilize Rasch Person-Fit:</strong> Your MNSQ exceeds 1.30, indicating uneven pacing or careless misses on lower-logit items. Reserve the final 5 minutes to audit flagged Tier-1/2 items.");
+  }
+  if (recs.length === 0) {
+    recs.push("<strong>Elite Provincial Readiness Confirmed:</strong> Your performance meets the Phitsanulok Top-25 (≥85%) standard across all four frameworks. Maintain sharpness with timed B1+–B2 multi-source synthesis drills.");
+  }
+  return recs;
+}
+
+function renderResults() {
+  const rep = computePsychometrics();
+  lastReport = rep;
+
+  document.getElementById("startView").classList.add("hidden");
+  document.getElementById("examView").classList.add("hidden");
+  document.getElementById("examHud").classList.add("hidden");
+  document.getElementById("resultsView").classList.remove("hidden");
+
+  document.getElementById("resCandMeta").textContent =
+    `${state.candidate.name} (${state.candidate.id}) · ${state.candidate.school} · Time Used: ${fmtTime(rep.timeUsedSec)}`;
+  document.getElementById("resHeadline").textContent =
+    `Score: ${rep.raw} / ${rep.total} (${rep.pctScore.toFixed(1)}%)`;
+
+  const badge = document.getElementById("resQualBadge");
+  if (rep.qualified) {
+    badge.className = "qual-pill qual-pass";
+    badge.textContent = "QUALIFIED — Meets Phitsanulok Top-25 Floor (≥ 34/40 · 85%)";
+  } else {
+    badge.className = "qual-pill qual-fail";
+    badge.textContent = `BELOW CUTOFF — Needs ${CUTOFF_SCORE - rep.raw} More Mark(s) to Reach 85% Top-25 Floor`;
+  }
+
+  document.getElementById("kpiGrid").innerHTML = `
+    <div class="kpi-card">
+      <div class="kpi-label">Raw Score</div>
+      <div class="kpi-val">${rep.raw} / 40</div>
+      <div class="kpi-sub">${rep.pctScore.toFixed(1)}% (Cutoff: 85.0%)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Rasch Ability (θ̂)</div>
+      <div class="kpi-val">${rep.theta >= 0 ? "+" : ""}${rep.theta.toFixed(2)}</div>
+      <div class="kpi-sub">Logits · SEM ±${rep.sem.toFixed(2)}</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Projected Phitsanulok Rank</div>
+      <div class="kpi-val">#${rep.estRank} / 5,000</div>
+      <div class="kpi-sub">${rep.provPct.toFixed(2)}th Percentile</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Rasch Person-Fit</div>
+      <div class="kpi-val">${rep.infit.toFixed(2)} / ${rep.outfit.toFixed(2)}</div>
+      <div class="kpi-sub">Infit / Outfit MNSQ</div>
+    </div>
+  `;
+
+  document.getElementById("wrightMapWrap").innerHTML = buildWrightMapSVG(rep);
+
+  document.getElementById("frameworkBars").innerHTML =
+    renderBarGroup("PISA Reading Cognitive Processes", rep.pisa, "navy") +
+    renderBarGroup("K-S-A Competency Profile", rep.ksa, "") +
+    renderBarGroup("CER Argumentation Profile", rep.cer, "gold") +
+    renderBarGroup("3-Tier Selection Difficulty Pyramid", rep.tiers, "navy");
+
+  document.getElementById("tieBreakerBox").innerHTML = `
+    <table class="data-table">
+      <thead><tr><th>Tie-Breaker Step</th><th>Metric</th><th>Candidate Score</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Step 1</strong></td><td>Tier-3 Elite Discriminators (PISA L4–5)</td><td><strong>${rep.tiers["Tier 3: 0.5% Discriminators"].got} / 8</strong> (${rep.tiers["Tier 3: 0.5% Discriminators"].pct}%)</td></tr>
+        <tr><td><strong>Step 2</strong></td><td>PISA Evaluate &amp; Reflect Subtotal</td><td><strong>${rep.pisa["Evaluate & Reflect"].got} / 14</strong> (${rep.pisa["Evaluate & Reflect"].pct}%)</td></tr>
+        <tr><td><strong>Step 3</strong></td><td>Unit 6 Multi-Source Forum Synthesis</td><td><strong>${rep.unit6.got} / 7</strong> (${rep.unit6.pct}%)</td></tr>
+      </tbody>
+    </table>
+    <div class="footnote-box">
+      <p style="margin:0;"><strong>Person-Fit Diagnosis:</strong> ${rep.fitLabel}<br/>${rep.fitNote}</p>
+    </div>
+  `;
+
+  const recs = generateRecommendations(rep);
+  document.getElementById("recBox").innerHTML = `<ul style="margin:0 0 0 18px; padding:0;">${recs.map(r => `<li style="margin-bottom:8px;">${r}</li>`).join("")}</ul>`;
+
+  renderReviewList();
+}
+
+function renderReviewList() {
+  const f = state.reviewFilter;
+  const filtered = QUESTIONS.filter(q => {
+    const ok = state.answers[q.id] === q.answer;
+    if (f === "wrong") return !ok;
+    if (f === "tier3") return q.tier === 3;
+    if (f === "cer") return q.cer !== "Functional";
+    if (f === "flagged") return !!state.flagged[q.id];
+    return true;
+  });
+
+  document.querySelectorAll("#reviewFilters button").forEach(btn => {
+    btn.className = btn.dataset.filter === f ? "btn btn-navy btn-sm" : "btn btn-outline btn-sm";
+  });
+
+  if (filtered.length === 0) {
+    document.getElementById("reviewList").innerHTML = `<p style="color:var(--muted); font-style:italic;">No questions match this filter.</p>`;
+    return;
+  }
+
+  document.getElementById("reviewList").innerHTML = filtered.map(q => {
+    const userIdx = state.answers[q.id];
+    const ok = userIdx === q.answer;
+    const userText = userIdx !== undefined ? `${LETTERS[userIdx]}. ${q.options[userIdx]}` : "Unanswered";
+    const keyText = `${LETTERS[q.answer]}. ${q.options[q.answer]}`;
+    return `<div class="review-item ${ok ? "" : "wrong"}">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+        <strong>Q${q.id} (Unit ${q.unit}) — ${ok ? "CORRECT" : "INCORRECT"}</strong>
+        <span style="font-size:0.84rem; color:var(--muted);">Rasch b = ${q.b >= 0 ? "+" : ""}${q.b.toFixed(1)} logits</span>
+      </div>
+      <div class="tag-row">
+        <span class="tag">PISA: ${q.pisa}</span>
+        <span class="tag t-ksa">K-S-A: ${q.ksa}</span>
+        <span class="tag t-cer">CER: ${q.cer}</span>
+        <span class="tag t-rasch">Tier ${q.tier}</span>
+      </div>
+      <p style="margin:4px 0 6px; font-weight:700;">${q.stem}</p>
+      <p style="margin:2px 0; font-size:0.92rem;"><strong>Your Answer:</strong> ${userText}</p>
+      <p style="margin:2px 0; font-size:0.92rem; color:var(--green);"><strong>Correct Key:</strong> ${keyText}</p>
+      <p style="margin:4px 0 0; font-size:0.88rem; color:var(--muted);"><strong>Text Evidence:</strong> ${q.evidence} <em>(${q.distractor})</em></p>
+    </div>`;
+  }).join("");
+}
+
+function finalizeExam() {
+  if (timerHandle) clearInterval(timerHandle);
+  state.phase = "results";
+  state.submittedAt = new Date().toLocaleString();
+  saveState();
+  renderResults();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function downloadWordReport() {
+  const rep = lastReport || computePsychometrics();
+  const recs = generateRecommendations(rep);
+  const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+  const subTableRows = (obj) => Object.entries(obj).map(([k, v]) =>
+    `<tr><td>${esc(k)}</td><td align="center">${v.got} / ${v.total}</td><td align="center">${v.pct}%</td></tr>`
+  ).join("");
+
+  const itemRows = QUESTIONS.map(q => {
+    const u = state.answers[q.id];
+    const ok = u === q.answer;
+    return `<tr>
+      <td align="center">${q.id}</td>
+      <td align="center">U${q.unit}</td>
+      <td>${esc(q.pisa)}</td>
+      <td align="center">${esc(q.ksa)}</td>
+      <td align="center">${esc(q.cer)}</td>
+      <td align="center">T${q.tier} (${q.b >= 0 ? "+" : ""}${q.b.toFixed(1)})</td>
+      <td align="center">${u !== undefined ? LETTERS[u] : "—"}</td>
+      <td align="center"><b>${LETTERS[q.answer]}</b></td>
+      <td align="center" style="color:${ok ? "#166534" : "#991B1B"};"><b>${ok ? "Pass" : "Miss"}</b></td>
+      <td>${esc(q.evidence)}</td>
+    </tr>`;
+  }).join("");
+
+  const docHtml = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+  <head><meta charset="utf-8"><title>Grading Report</title>
+  <style>
+    body { font-family: "Times New Roman", Times, serif; font-size: 10pt; color: #111; line-height: 1.35; }
+    h1 { font-size: 15pt; color: #1B365D; margin: 0 0 4pt 0; border-bottom: 1.5pt solid #1B365D; padding-bottom: 3pt; }
+    h2 { font-size: 11.5pt; color: #1B365D; margin: 12pt 0 4pt 0; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 8pt; font-size: 9.5pt; }
+    th, td { border: 0.75pt solid #64748B; padding: 4pt 5pt; vertical-align: top; }
+    th { background: #1B365D; color: #FFFFFF; font-weight: bold; }
+    .meta { margin-bottom: 8pt; }
+    .pass { color: #166534; font-weight: bold; }
+    .fail { color: #991B1B; font-weight: bold; }
+  </style></head><body>
+  <h1>Phitsanulok Elite Grade 5 Bilingual Reading Exam — Official Grading Report</h1>
+  <p class="meta"><b>Frameworks:</b> OECD PISA Reading Literacy × K-S-A × CER × Dichotomous Rasch Model (Top 25 / 5,000 Benchmark; ≥85% Floor)<br/>
+  <b>Candidate:</b> ${esc(state.candidate.name)} (${esc(state.candidate.id)}) &nbsp;|&nbsp; <b>School:</b> ${esc(state.candidate.school)}<br/>
+  <b>Completed:</b> ${esc(state.submittedAt || new Date().toLocaleString())} &nbsp;|&nbsp; <b>Time Used:</b> ${fmtTime(rep.timeUsedSec)} / 60:00</p>
+
+  <h2>1. Executive Selection &amp; Rasch Psychometric Summary</h2>
+  <table>
+    <tr><th>Raw Score</th><th>Percentage</th><th>Top-25 Status (≥85%)</th><th>Rasch Ability (θ̂ ± SEM)</th><th>Projected Rank / 5,000</th><th>Infit / Outfit MNSQ</th></tr>
+    <tr>
+      <td align="center"><b>${rep.raw} / 40</b></td>
+      <td align="center"><b>${rep.pctScore.toFixed(1)}%</b></td>
+      <td align="center" class="${rep.qualified ? "pass" : "fail"}">${rep.qualified ? "QUALIFIED" : "BELOW CUTOFF"}</td>
+      <td align="center">${rep.theta >= 0 ? "+" : ""}${rep.theta.toFixed(2)} ± ${rep.sem.toFixed(2)} logits</td>
+      <td align="center">#${rep.estRank} (${rep.provPct.toFixed(2)}th pct)</td>
+      <td align="center">${rep.infit.toFixed(2)} / ${rep.outfit.toFixed(2)}</td>
+    </tr>
+  </table>
+  <p><b>Person-Fit Diagnosis:</b> ${esc(rep.fitLabel)} — ${esc(rep.fitNote)}</p>
+
+  <h2>2. Provincial Top-25 Deterministic Tie-Breaker Profile</h2>
+  <table>
+    <tr><th>Priority</th><th>Tie-Breaker Criterion</th><th>Score</th></tr>
+    <tr><td>Step 1</td><td>Tier-3 Elite Discriminator Items (PISA L4–5)</td><td align="center">${rep.tiers["Tier 3: 0.5% Discriminators"].got} / 8 (${rep.tiers["Tier 3: 0.5% Discriminators"].pct}%)</td></tr>
+    <tr><td>Step 2</td><td>PISA Evaluate &amp; Reflect Subtotal</td><td align="center">${rep.pisa["Evaluate & Reflect"].got} / 14 (${rep.pisa["Evaluate & Reflect"].pct}%)</td></tr>
+    <tr><td>Step 3</td><td>Unit 6 Multi-Source Public Forum Synthesis</td><td align="center">${rep.unit6.got} / 7 (${rep.unit6.pct}%)</td></tr>
+  </table>
+
+  <h2>3. Four-Framework Diagnostic Breakdown</h2>
+  <table>
+    <tr><th>Dimension</th><th>Score</th><th>Mastery</th></tr>
+    <tr><td colspan="3" style="background:#EFF6FF;"><b>PISA Reading Cognitive Processes</b></td></tr>
+    ${subTableRows(rep.pisa)}
+    <tr><td colspan="3" style="background:#F0FDFA;"><b>K-S-A Competency Framework</b></td></tr>
+    ${subTableRows(rep.ksa)}
+    <tr><td colspan="3" style="background:#FEF3C7;"><b>CER Argumentation Profile</b></td></tr>
+    ${subTableRows(rep.cer)}
+    <tr><td colspan="3" style="background:#F1F5F9;"><b>3-Tier Selection Difficulty Pyramid</b></td></tr>
+    ${subTableRows(rep.tiers)}
+  </table>
+
+  <h2>4. Targeted Coaching Recommendations</h2>
+  <ul>${recs.map(r => `<li>${r}</li>`).join("")}</ul>
+
+  <h2>5. Complete 40-Item Audit &amp; Evidence Key</h2>
+  <table>
+    <tr><th>Q#</th><th>Unit</th><th>PISA Process</th><th>KSA</th><th>CER</th><th>Tier (b)</th><th>Ans</th><th>Key</th><th>Result</th><th>Textual Evidence</th></tr>
+    ${itemRows}
+  </table>
+  </body></html>`;
+
+  const blob = new Blob(["\ufeff", docHtml], { type: "application/msword" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  const safeName = (state.candidate.name || "Candidate").replace(/[^a-zA-Z0-9_-]/g, "_");
+  a.href = url;
+  a.download = `Grading_Report_${safeName}_Grade5_PISA_Rasch.doc`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+// --- EVENT LISTENERS ---
+document.getElementById("btnStartExam").addEventListener("click", () => {
+  state = {
+    phase: "exam",
+    candidate: {
+      name: document.getElementById("inName").value.trim() || "Candidate",
+      id: document.getElementById("inId").value.trim() || "PLK-G5-0025",
+      school: document.getElementById("inSchool").value.trim() || "Phitsanulok Grade 5 Bilingual"
+    },
+    activeUnit: 1,
+    answers: {},
+    flagged: {},
+    secondsLeft: EXAM_SECONDS,
+    submittedAt: null,
+    reviewFilter: "all"
+  };
+  saveState();
+  renderExam();
+  startTimer();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+document.getElementById("btnResumeExam").addEventListener("click", () => {
+  const saved = loadState();
+  if (!saved) return;
+  state = saved;
+  if (state.phase === "results") {
+    renderResults();
+  } else {
+    state.phase = "exam";
+    renderExam();
+    startTimer();
+  }
+});
+
+document.getElementById("unitTabs").addEventListener("click", e => {
+  const btn = e.target.closest("[data-unit]");
+  if (!btn) return;
+  state.activeUnit = Number(btn.dataset.unit);
+  saveState();
+  renderExam();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+document.getElementById("questionContainer").addEventListener("click", e => {
+  const optBtn = e.target.closest("[data-qid]");
+  if (optBtn) {
+    state.answers[Number(optBtn.dataset.qid)] = Number(optBtn.dataset.opt);
+    saveState();
+    renderExam();
+    return;
+  }
+  const flagBtn = e.target.closest("[data-flag]");
+  if (flagBtn) {
+    const qid = Number(flagBtn.dataset.flag);
+    state.flagged[qid] = !state.flagged[qid];
+    saveState();
+    renderExam();
+  }
+});
+
+document.getElementById("navGrid").addEventListener("click", e => {
+  const cell = e.target.closest("[data-jump]");
+  if (!cell) return;
+  const qid = Number(cell.dataset.jump);
+  const unitId = Number(cell.dataset.junit);
+  state.activeUnit = unitId;
+  saveState();
+  renderExam();
+  const target = document.getElementById("qcard_" + qid);
+  if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+});
+
+document.getElementById("btnPrevUnit").addEventListener("click", () => {
+  if (state.activeUnit > 1) {
+    state.activeUnit -= 1;
+    saveState();
+    renderExam();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+});
+
+document.getElementById("btnNextUnit").addEventListener("click", () => {
+  if (state.activeUnit < UNITS.length) {
+    state.activeUnit += 1;
+    saveState();
+    renderExam();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } else {
+    openSubmitDialog();
+  }
+});
+
+function openSubmitDialog() {
+  const answered = Object.keys(state.answers).length;
+  const unanswered = QUESTIONS.length - answered;
+  const msg = unanswered > 0
+    ? `You have answered ${answered} of 40 questions (${unanswered} unanswered). Are you sure you want to submit now and generate your Rasch & 4-Framework Grading Report?`
+    : `All 40 questions are answered! Submit now to compute your live Rasch θ̂ ability, Person-Fit MNSQ, and Word Grading Report?`;
+  showModal("Submit Examination?", msg, "Submit & Grade Now", finalizeExam);
+}
+
+document.getElementById("btnOpenSubmit").addEventListener("click", openSubmitDialog);
+document.getElementById("btnModalCancel").addEventListener("click", closeModal);
+document.getElementById("btnModalConfirm").addEventListener("click", () => {
+  const fn = modalConfirmAction;
+  closeModal();
+  if (fn) fn();
+});
+
+document.getElementById("btnDownloadWord").addEventListener("click", downloadWordReport);
+document.getElementById("btnRetake").addEventListener("click", () => {
+  showModal("Start a New Attempt?", "This will clear the current attempt and return to the candidate setup screen.", "Start Fresh", () => {
+    clearSavedState();
+    if (timerHandle) clearInterval(timerHandle);
+    state.phase = "start";
+    document.getElementById("resultsView").classList.add("hidden");
+    document.getElementById("examView").classList.add("hidden");
+    document.getElementById("examHud").classList.add("hidden");
+    document.getElementById("startView").classList.remove("hidden");
+    document.getElementById("btnResumeExam").classList.add("hidden");
+  });
+});
+
+document.getElementById("reviewFilters").addEventListener("click", e => {
+  const btn = e.target.closest("[data-filter]");
+  if (!btn) return;
+  state.reviewFilter = btn.dataset.filter;
+  renderReviewList();
+});
+
+// Init: check saved state
+(function init() {
+  const saved = loadState();
+  if (saved && saved.phase && saved.phase !== "start") {
+    document.getElementById("btnResumeExam").classList.remove("hidden");
+    if (saved.candidate) {
+      document.getElementById("inName").value = saved.candidate.name || "Pudtan";
+      document.getElementById("inId").value = saved.candidate.id || "PLK-G5-0025";
+      document.getElementById("inSchool").value = saved.candidate.school || "Phitsanulok Grade 5 Bilingual Program";
+    }
+  }
+})();
+</script>
+</body>
+</html>
